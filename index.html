@@ -1,2569 +1,1013 @@
-<<<<<<< HEAD
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Nishu & Rinuh | Forever ❤️</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
-
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-    <style>
-
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-        }
-
-        :root{
-            --blue1:#020817;
-            --blue2:#07142c;
-            --blue3:#0b1f42;
-            --cyan:#7fdfff;
-            --pink:#ff5ca8;
-            --white:#ffffff;
-        }
-
-        body{
-            font-family:'Inter',sans-serif;
-            background:linear-gradient(to bottom,var(--blue1),var(--blue2),#01050d);
-            overflow-x:hidden;
-            color:white;
-            position:relative;
-        }
-
-        body::before{
-            content:"";
-            position:fixed;
-            inset:0;
-            background:
-            radial-gradient(circle at top left, rgba(0,174,255,.15), transparent 30%),
-            radial-gradient(circle at bottom right, rgba(255,92,168,.15), transparent 30%);
-            z-index:-3;
-        }
-
-        .stars{
-            position:fixed;
-            inset:0;
-            overflow:hidden;
-            z-index:-2;
-        }
-
-        .star{
-            position:absolute;
-            width:2px;
-            height:2px;
-            background:white;
-            border-radius:50%;
-            animation:twinkle 4s infinite;
-        }
-
-        @keyframes twinkle{
-            0%,100%{
-                opacity:.2;
-            }
-            50%{
-                opacity:1;
-            }
-        }
-
-        .glow{
-            position:fixed;
-            width:700px;
-            height:700px;
-            background:radial-gradient(circle, rgba(0,174,255,.15), transparent 70%);
-            filter:blur(80px);
-            z-index:-1;
-            animation:moveGlow 10s infinite alternate;
-        }
-
-        @keyframes moveGlow{
-            from{
-                transform:translate(-100px,-50px);
-            }
-            to{
-                transform:translate(150px,100px);
-            }
-        }
-
-        .hearts{
-            position:fixed;
-            inset:0;
-            pointer-events:none;
-            overflow:hidden;
-            z-index:1;
-        }
-
-        .heart{
-            position:absolute;
-            bottom:-20px;
-            color:#7fdfff;
-            animation:floatHeart linear forwards;
-        }
-
-        @keyframes floatHeart{
-            to{
-                transform:translateY(-110vh);
-                opacity:0;
-            }
-        }
-
-        #rifu-overlay{
-            position:fixed;
-            inset:0;
-            background:#020817;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            flex-direction:column;
-            z-index:99999;
-            transition:1.5s;
-        }
-
-        .rifu-title{
-            font-family:'Dancing Script',cursive;
-            font-size:clamp(3rem,8vw,6rem);
-            background:linear-gradient(90deg,#7fdfff,#ff5ca8,#ffffff);
-            background-size:200%;
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-            animation:shine 4s linear infinite;
-            text-align:center;
-        }
-
-        @keyframes shine{
-            to{
-                background-position:200%;
-            }
-        }
-
-        .start-btn{
-            margin-top:30px;
-            padding:18px 40px;
-            border:none;
-            border-radius:50px;
-            background:linear-gradient(135deg,#0ea5ff,#ff5ca8);
-            color:white;
-            font-size:1rem;
-            font-weight:bold;
-            cursor:pointer;
-            transition:.4s;
-            box-shadow:0 0 30px rgba(0,174,255,.4);
-        }
-
-        .start-btn:hover{
-            transform:scale(1.08);
-        }
-
-        #main-content{
-            opacity:0;
-            transition:1s;
-        }
-
-        #main-content.visible{
-            opacity:1;
-        }
-
-        .container{
-            width:92%;
-            max-width:1200px;
-            margin:auto;
-        }
-
-        .hero{
-            height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            flex-direction:column;
-            text-align:center;
-        }
-
-        .subtitle{
-            color:#9fdcff;
-            letter-spacing:4px;
-            text-transform:uppercase;
-            margin-bottom:20px;
-        }
-
-        .hero h1{
-            font-size:clamp(2.8rem,7vw,5.5rem);
-            font-family:'Playfair Display',serif;
-            background:linear-gradient(90deg,#7fdfff,#fff,#ffb6d9);
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-        }
-
-        .big-counter{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-            gap:20px;
-            width:100%;
-            margin-top:35px;
-        }
-
-        .count-box{
-            background:rgba(255,255,255,.06);
-            border:1px solid rgba(255,255,255,.1);
-            padding:30px;
-            border-radius:25px;
-            backdrop-filter:blur(20px);
-            box-shadow:0 15px 40px rgba(0,0,0,.5);
-        }
-
-        .c-val{
-            font-size:3rem;
-            font-weight:bold;
-            display:block;
-        }
-
-        .c-lbl{
-            color:#9fdcff;
-            letter-spacing:2px;
-        }
-
-        .sec-title{
-            text-align:center;
-            font-size:3rem;
-            margin-top:80px;
-            margin-bottom:60px;
-            font-family:'Playfair Display',serif;
-            background:linear-gradient(90deg,#7fdfff,#ffb6d9);
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-        }
-
-        .photo-track{
-            overflow:hidden;
-            width:100%;
-            padding:40px 0;
-        }
-
-        .photo-slider{
-            display:flex;
-            gap:30px;
-            width:max-content;
-            animation:scrollPhotos 45s linear infinite;
-        }
-
-        @keyframes scrollPhotos{
-            from{
-                transform:translateX(0);
-            }
-            to{
-                transform:translateX(-50%);
-            }
-        }
-
-        .photo-card{
-            width:320px;
-            height:450px;
-            border-radius:30px;
-            overflow:hidden;
-            flex-shrink:0;
-            position:relative;
-            background:rgba(255,255,255,.05);
-            border:1px solid rgba(255,255,255,.1);
-            backdrop-filter:blur(20px);
-            transition:.5s;
-            box-shadow:0 15px 40px rgba(0,0,0,.5);
-        }
-
-        .photo-card:hover{
-            transform:translateY(-12px) scale(1.03);
-        }
-
-        .photo-card img{
-            width:100%;
-            height:100%;
-            object-fit:cover;
-        }
-
-        .photo-card::before{
-            content:"";
-            position:absolute;
-            inset:0;
-            background:linear-gradient(to top, rgba(0,0,0,.5), transparent 50%);
-        }
-
-        .quotes{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-            gap:25px;
-            margin-top:50px;
-        }
-
-        .quote-card{
-            background:rgba(255,255,255,.06);
-            border:1px solid rgba(255,255,255,.1);
-            border-radius:25px;
-            padding:30px;
-            backdrop-filter:blur(15px);
-            transition:.4s;
-        }
-
-        .quote-card:hover{
-            transform:translateY(-10px);
-            box-shadow:0 0 35px rgba(0,174,255,.4);
-        }
-
-        .quote-card h3{
-            color:#7fdfff;
-            margin-bottom:15px;
-        }
-
-        .quote-card p{
-            line-height:1.8;
-            color:#dceeff;
-        }
-
-        .magic-buttons{
-            text-align:center;
-            margin:100px auto;
-        }
-
-        .magic-btn{
-            padding:18px 30px;
-            margin:12px;
-            border:none;
-            border-radius:50px;
-            background:linear-gradient(135deg,#0ea5ff,#ff5ca8);
-            color:white;
-            font-weight:bold;
-            cursor:pointer;
-            transition:.4s;
-            box-shadow:0 0 30px rgba(0,174,255,.4);
-        }
-
-        .magic-btn:hover{
-            transform:translateY(-6px) scale(1.05);
-        }
-
-        .game-box{
-            width:100%;
-            max-width:700px;
-            height:300px;
-            margin:40px auto;
-            background:rgba(255,255,255,.05);
-            border:1px solid rgba(255,255,255,.1);
-            border-radius:25px;
-            position:relative;
-            overflow:hidden;
-            backdrop-filter:blur(15px);
-        }
-
-        #movingHeart{
-            position:absolute;
-            font-size:3rem;
-            cursor:pointer;
-        }
-
-        #scoreText{
-            text-align:center;
-            color:#7fdfff;
-            font-size:1.5rem;
-        }
-
-        .memory-grid{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
-            gap:18px;
-            max-width:850px;
-            margin:auto;
-        }
-
-        .memory-card{
-            position:relative;
-            width:100%;
-            aspect-ratio:1/1;
-            transform-style:preserve-3d;
-            transition:.6s;
-            cursor:pointer;
-        }
-
-        .memory-card.flip{
-            transform:rotateY(180deg);
-        }
-
-        .memory-front,
-        .memory-back{
-            position:absolute;
-            width:100%;
-            height:100%;
-            border-radius:20px;
-            overflow:hidden;
-            backface-visibility:hidden;
-        }
-
-        .memory-front{
-            background:linear-gradient(135deg,#0ea5ff,#ff5ca8);
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            font-size:2rem;
-        }
-
-        .memory-back{
-            transform:rotateY(180deg);
-        }
-
-        .memory-back img{
-            width:100%;
-            height:100%;
-            object-fit:cover;
-        }
-
-        .memory-card.matched{
-            animation:glowMatch 1s infinite alternate;
-        }
-
-        @keyframes glowMatch{
-            from{
-                box-shadow:0 0 10px rgba(127,223,255,.4);
-            }
-            to{
-                box-shadow:0 0 30px rgba(255,92,168,.8);
-            }
-        }
-
-        .magic-modal{
-            position:fixed;
-            inset:0;
-            background:rgba(0,0,0,.8);
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            opacity:0;
-            visibility:hidden;
-            transition:.4s;
-            z-index:99999;
-        }
-
-        .magic-modal.active{
-            opacity:1;
-            visibility:visible;
-        }
-
-        .magic-content{
-            width:90%;
-            max-width:500px;
-            padding:40px;
-            border-radius:30px;
-            background:rgba(255,255,255,.08);
-            border:1px solid rgba(255,255,255,.1);
-            backdrop-filter:blur(20px);
-            text-align:center;
-        }
-
-        #magicText{
-            line-height:1.8;
-            color:#dceeff;
-            margin-bottom:20px;
-            font-size:1.2rem;
-        }
-
-        #popup-love{
-            position:fixed;
-            bottom:25px;
-            right:25px;
-            padding:18px 22px;
-            background:rgba(255,255,255,.08);
-            border:1px solid rgba(255,255,255,.1);
-            backdrop-filter:blur(12px);
-            border-radius:20px;
-            opacity:0;
-            transition:.5s;
-            z-index:9999;
-        }
-
-        @media(max-width:768px){
-
-            .photo-card{
-                width:250px;
-                height:360px;
-            }
-
-            .sec-title{
-                font-size:2.2rem;
-            }
-
-        }
-
-
-
-.hero-section{
-    min-height:100vh;
-    width:100%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    position:relative;
-    overflow:hidden;
-    background:
-    radial-gradient(circle at top left,#3a0d2f 0%,transparent 30%),
-    radial-gradient(circle at bottom right,#1d274d 0%,transparent 35%),
-    linear-gradient(180deg,#070b1d,#130717,#05050d);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b12">
+<title>Nishu & Rinuh | Our Forever ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+:root {
+  --bg: #160b12;
+  --bg2: #21101a;
+  --panel: rgba(255,255,255,.045);
+  --gold: #e8c99a;
+  --gold-light: #f8e8cc;
+  --pink: #eaa0b6;
+  --rose: #a95775;
+  --text: #fff7f5;
+  --muted: #cbb8bf;
+  --line: rgba(232,201,154,.2);
+  --shadow: 0 25px 70px rgba(0,0,0,.35);
 }
 
-/* GLOW EFFECTS */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-.bg-glow{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(100px);
-    opacity:.35;
-    animation:floatGlow 10s ease-in-out infinite;
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 5%, rgba(164,65,100,.2), transparent 38%),
+    radial-gradient(ellipse at 90% 40%, rgba(185,126,100,.1), transparent 40%),
+    linear-gradient(180deg,#160b12,#21101a 50%,#10080e);
 }
 
-.glow1{
-    width:400px;
-    height:400px;
-    background:#ff4d8d;
-    top:-100px;
-    left:-100px;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .13;
+  background-image: radial-gradient(rgba(255,225,205,.7) .7px,transparent .7px);
+  background-size: 75px 75px;
 }
 
-.glow2{
-    width:500px;
-    height:500px;
-    background:#5f8cff;
-    bottom:-150px;
-    right:-120px;
-    animation-delay:2s;
+button { font: inherit; }
+
+::selection { background: var(--rose); color: white; }
+
+.stars,.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
 }
 
-.glow3{
-    width:300px;
-    height:300px;
-    background:#ffb6d9;
-    top:40%;
-    left:40%;
-    animation-delay:4s;
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff0dc;
+  animation: twinkle 3.5s ease-in-out infinite;
 }
 
-@keyframes floatGlow{
-    0%{
-        transform:translateY(0px) translateX(0px);
-    }
-    50%{
-        transform:translateY(-30px) translateX(20px);
-    }
-    100%{
-        transform:translateY(0px) translateX(0px);
-    }
+@keyframes twinkle {
+  0%,100% { opacity: .15; transform: scale(.7); }
+  50% { opacity: .9; transform: scale(1.4); }
 }
 
-/* PARTICLES */
-
-.particles::before,
-.particles::after{
-    content:"";
-    position:absolute;
-    width:100%;
-    height:100%;
-    background-image:
-    radial-gradient(#ff5e9f 1.5px,transparent 1.5px),
-    radial-gradient(#ffd79c 1px,transparent 1px),
-    radial-gradient(#6ca7ff 1.5px,transparent 1.5px);
-
-    background-size:
-    120px 120px,
-    180px 180px,
-    150px 150px;
-
-    animation:moveParticles 20s linear infinite;
-    opacity:.5;
+.heart {
+  position: absolute;
+  bottom: -30px;
+  color: var(--pink);
+  animation: floatHeart linear forwards;
+  filter: drop-shadow(0 0 8px rgba(233,141,169,.5));
 }
 
-.particles::after{
-    animation-duration:35s;
-    opacity:.3;
+@keyframes floatHeart {
+  to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
 }
 
-@keyframes moveParticles{
-    from{
-        transform:translateY(0px);
-    }
-    to{
-        transform:translateY(-200px);
-    }
+.container { width: min(1120px,90%); margin: auto; }
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  font-size: .68rem;
+  font-weight: 700;
 }
 
-/* CONTENT */
+.section { padding: 95px 0 20px; }
 
-.hero-content{
-    width:90%;
-    max-width:1200px;
-    text-align:center;
-    position:relative;
-    z-index:10;
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
 }
 
-.top-text{
-    color:#ff4d8d;
-    letter-spacing:10px;
-    font-size:.95rem;
-    margin-bottom:20px;
-    font-family:'Inter',sans-serif;
+.section-heading h2 {
+  font: 600 clamp(2.1rem,5vw,3.5rem)/1.15 "Playfair Display",serif;
+  color: var(--gold-light);
+  margin: 15px 0;
 }
 
-.main-title{
-    font-size:clamp(3rem,8vw,6rem);
-    line-height:1.1;
-    font-family:'Playfair Display',serif;
-    color:#f6d38d;
-    margin-bottom:60px;
-    text-shadow:
-    0 0 15px rgba(246,211,141,.15),
-    0 0 30px rgba(255,77,141,.15);
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 620px;
+  margin: auto;
+  font-size: .95rem;
 }
 
-/* COUNTER */
-
-.counter-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:25px;
-    margin-bottom:60px;
+.gold-line {
+  width: 85px;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin: 22px auto;
 }
 
-.counter-box{
-    background:rgba(255,255,255,.04);
-    border:1px solid rgba(255,255,255,.08);
-    backdrop-filter:blur(18px);
-    border-radius:30px;
-    padding:50px 20px;
-    transition:.4s;
-    position:relative;
-    overflow:hidden;
+.primary-btn,.soft-btn {
+  border: 1px solid rgba(248,229,189,.4);
+  border-radius: 999px;
+  padding: 14px 25px;
+  cursor: pointer;
+  transition: .35s ease;
+  letter-spacing: .03em;
 }
 
-.counter-box::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:linear-gradient(
-    135deg,
-    rgba(255,255,255,.06),
-    transparent
-    );
-    opacity:0;
-    transition:.4s;
+.primary-btn {
+  color: #29151d;
+  font-weight: 700;
+  background: linear-gradient(135deg,#f8e6c5,#d6a56f);
+  box-shadow: 0 8px 30px rgba(214,168,107,.2);
 }
 
-.counter-box:hover::before{
-    opacity:1;
+.soft-btn {
+  color: var(--gold-light);
+  background: rgba(255,255,255,.045);
+  backdrop-filter: blur(12px);
 }
 
-.counter-box:hover{
-    transform:translateY(-8px) scale(1.03);
-    box-shadow:
-    0 0 25px rgba(255,77,141,.15),
-    0 0 50px rgba(92,133,255,.12);
+.primary-btn:hover,.soft-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(214,168,107,.2);
 }
 
-.count{
-    display:block;
-    font-size:5rem;
-    font-weight:700;
-    font-family:'Playfair Display',serif;
-    color:white;
-    margin-bottom:15px;
+.glass-card {
+  background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
 }
 
-.counter-box p{
-    color:#d7b0bf;
-    letter-spacing:5px;
-    font-size:1rem;
+/* OPENING SCREEN */
+
+#rifu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(172,76,112,.27),transparent 42%),
+    linear-gradient(145deg,#210e19,#0d070c);
+  transition: opacity 1.2s ease,visibility 1.2s ease;
 }
 
-/* BOTTOM */
+#rifu-overlay.hide { opacity: 0; visibility: hidden; }
 
-.bottom-text{
-    color:#ff4d8d;
-    letter-spacing:8px;
-    font-size:1rem;
-    margin-top:20px;
-    text-transform:uppercase;
-    animation:pulseText 2s ease-in-out infinite;
+.intro-kicker {
+  color: var(--gold);
+  letter-spacing: .4em;
+  font-size: .68rem;
+  text-transform: uppercase;
+  margin-bottom: 22px;
 }
 
-@keyframes pulseText{
-    0%{
-        opacity:.6;
-    }
-    50%{
-        opacity:1;
-    }
-    100%{
-        opacity:.6;
-    }
+.rifu-title {
+  font: 700 clamp(3.4rem,11vw,7.5rem)/1.05 "Dancing Script",cursive;
+  color: var(--gold-light);
+  text-shadow: 0 0 45px rgba(233,141,169,.35);
 }
 
-/* MOBILE */
-
-@media(max-width:768px){
-
-    .counter-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .count{
-        font-size:3.5rem;
-    }
-
-    .counter-box{
-        padding:35px 15px;
-    }
-
-    .main-title{
-        margin-bottom:40px;
-    }
-
-    .bottom-text{
-        letter-spacing:4px;
-        font-size:.9rem;
-    }
-
+.intro-heart {
+  color: var(--pink);
+  display: inline-block;
+  animation: heartbeat 1.4s infinite;
 }
 
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.13); }
+}
 
-    </style>
+.intro-sub {
+  color: var(--muted);
+  margin: 22px 0 32px;
+  letter-spacing: .08em;
+  line-height: 1.8;
+}
 
+#main-content { opacity: 0; transition: opacity 1.2s ease; }
+#main-content.visible { opacity: 1; }
+
+/* HERO */
+
+.hero {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  padding: 100px 0 80px;
+  overflow: hidden;
+}
+
+.hero::before,.hero::after {
+  content: "✧";
+  position: absolute;
+  color: rgba(232,201,154,.22);
+  font-size: 9rem;
+  font-family: serif;
+  pointer-events: none;
+}
+
+.hero::before { top: 14%; left: 8%; }
+.hero::after { bottom: 12%; right: 8%; }
+
+.hero-content {
+  width: min(1000px,90%);
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font: 600 clamp(2.8rem,8vw,6rem)/1.1 "Playfair Display",serif;
+  color: var(--gold-light);
+  margin: 25px 0 12px;
+  text-shadow: 0 0 45px rgba(231,197,138,.16);
+}
+
+.hero-script {
+  color: var(--pink);
+  font: 600 clamp(1.7rem,4vw,2.8rem) "Dancing Script",cursive;
+}
+
+.hero-copy {
+  max-width: 620px;
+  margin: 20px auto 0;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+  margin: 48px 0 28px;
+}
+
+.counter-box {
+  padding: 27px 12px;
+  background: linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
+  transition: .35s;
+}
+
+.counter-box:hover { transform: translateY(-5px); border-color: rgba(232,201,154,.5); }
+
+.count {
+  display: block;
+  color: var(--gold-light);
+  font: 600 clamp(2.2rem,5vw,4rem) "Playfair Display",serif;
+}
+
+.counter-box span:last-child {
+  color: var(--muted);
+  font-size: .68rem;
+  letter-spacing: .22em;
+}
+
+.hero-note {
+  color: var(--gold);
+  letter-spacing: .2em;
+  font-size: .72rem;
+  text-transform: uppercase;
+}
+
+.scroll-cue {
+  display: inline-block;
+  margin-top: 42px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .8rem;
+  animation: cue 2s infinite;
+}
+
+@keyframes cue {
+  50% { transform: translateY(7px); }
+}
+
+/* PHOTO SLIDER */
+
+.photo-track { overflow: hidden; padding: 10px 0 30px; }
+
+.photo-slider {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  animation: scrollPhotos 65s linear infinite;
+}
+
+.photo-slider:hover { animation-play-state: paused; }
+
+@keyframes scrollPhotos {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.photo-card {
+  width: 270px;
+  height: 365px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(232,201,154,.35);
+  position: relative;
+  cursor: zoom-in;
+  box-shadow: 0 20px 55px rgba(0,0,0,.4);
+  padding: 6px;
+  background: linear-gradient(145deg,rgba(232,201,154,.22),rgba(169,79,112,.12));
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 19px;
+  transition: transform .8s;
+}
+
+.photo-card:hover img { transform: scale(1.08); }
+
+.photo-card::after {
+  content: "♡";
+  position: absolute;
+  right: 17px;
+  bottom: 13px;
+  color: white;
+  font-size: 1.8rem;
+  text-shadow: 0 2px 12px #000;
+}
+
+/* QUOTES */
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 17px;
+}
+
+.quote-card {
+  padding: 29px 25px;
+  min-height: 195px;
+  transition: .35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-card::after {
+  content: "♡";
+  position: absolute;
+  right: 15px;
+  bottom: 0;
+  font-size: 4rem;
+  color: rgba(234,160,182,.09);
+}
+
+.quote-card:hover { transform: translateY(-6px); border-color: rgba(232,201,154,.5); }
+
+.quote-card h3 {
+  color: var(--gold);
+  font: 600 1.25rem "Playfair Display",serif;
+  margin-bottom: 14px;
+}
+
+.quote-card p { color: var(--muted); line-height: 1.85; font-size: .92rem; }
+
+/* MAGIC BUTTONS */
+
+.magic-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 32px;
+}
+
+/* CATCH GAME */
+
+.game-box {
+  max-width: 700px;
+  height: 280px;
+  margin: 30px auto 18px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at center,rgba(169,79,112,.2),transparent 65%),
+    rgba(255,255,255,.025);
+  box-shadow: var(--shadow);
+}
+
+#movingHeart {
+  position: absolute;
+  left: 45%;
+  top: 42%;
+  font-size: 2.8rem;
+  cursor: pointer;
+  user-select: none;
+  filter: drop-shadow(0 0 14px var(--pink));
+  transition: left .18s,top .18s;
+}
+
+#scoreText {
+  text-align: center;
+  color: var(--gold-light);
+  font: 500 1.2rem "Playfair Display",serif;
+}
+
+/* MEMORY GAME */
+
+.memory-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 13px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .55s;
+  cursor: pointer;
+  border-radius: 16px;
+  border: 0;
+  background: transparent;
+}
+
+.memory-card.flip { transform: rotateY(180deg); }
+
+.memory-front,.memory-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  backface-visibility: hidden;
+}
+
+.memory-front {
+  display: grid;
+  place-items: center;
+  color: #51283a;
+  font-size: 2rem;
+  background: linear-gradient(145deg,#f8e6c5,#d99aab);
+  border: 1px solid rgba(255,255,255,.5);
+  box-shadow: 0 5px 18px rgba(0,0,0,.2);
+}
+
+.memory-back {
+  transform: rotateY(180deg);
+  border: 2px solid var(--gold);
+}
+
+.memory-back img { width: 100%; height: 100%; object-fit: cover; }
+
+.memory-card.matched {
+  cursor: default;
+  animation: matchedGlow 1s alternate infinite;
+  pointer-events: none;
+}
+
+@keyframes matchedGlow {
+  to { box-shadow: 0 0 22px rgba(231,197,138,.65); }
+}
+
+/* LETTER */
+
+.letter-envelope {
+  max-width: 680px;
+  margin: auto;
+  padding: 42px 30px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: .4s;
+}
+
+.letter-envelope:hover { transform: translateY(-5px); border-color: rgba(232,201,154,.5); }
+
+.letter-envelope::before {
+  content: "♡";
+  position: absolute;
+  font-size: 10rem;
+  color: rgba(234,160,182,.06);
+  right: -10px;
+  bottom: -55px;
+}
+
+.letter-envelope .seal {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin: 25px auto;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#f8e6c5,#b96c85);
+  color: #321722;
+  font-size: 1.6rem;
+  box-shadow: 0 0 35px rgba(233,141,169,.25);
+}
+
+.letter-paper {
+  display: none;
+  max-width: 680px;
+  margin: 20px auto 0;
+  padding: 40px;
+  border-radius: 20px;
+  background:
+    linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),
+    #f2e4d5;
+  color: #402631;
+  text-align: left;
+  box-shadow: var(--shadow);
+  border: 1px solid #e5cdb8;
+}
+
+.letter-paper.open { display: block; animation: letterIn .65s ease both; }
+
+.letter-paper h3 {
+  font: 700 2.2rem "Dancing Script",cursive;
+  color: #8b3f5b;
+  margin-bottom: 20px;
+}
+
+.letter-paper p {
+  font: 1rem/2 "Playfair Display",serif;
+  white-space: pre-line;
+}
+
+@keyframes letterIn {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* TIMELINE */
+
+.timeline { max-width: 760px; margin: auto; position: relative; }
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 5px;
+  bottom: 5px;
+  width: 1px;
+  background: linear-gradient(var(--gold),var(--rose),transparent);
+}
+
+.timeline-item { position: relative; padding: 0 0 30px 58px; }
+
+.timeline-dot {
+  position: absolute;
+  left: 10px;
+  top: 7px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 4px solid #4a2937;
+  box-shadow: 0 0 15px rgba(231,197,138,.45);
+}
+
+.timeline-card { padding: 25px 28px; transition: .3s; }
+.timeline-card:hover { transform: translateX(5px); }
+
+.timeline-card time {
+  color: var(--gold);
+  letter-spacing: .15em;
+  font-size: .7rem;
+  text-transform: uppercase;
+}
+
+.timeline-card h3 {
+  color: var(--gold-light);
+  font: 600 1.35rem "Playfair Display",serif;
+  margin: 10px 0;
+}
+
+.timeline-card p { color: var(--muted); line-height: 1.8; }
+
+/* SCRATCH CARD */
+
+.scratch-wrap { max-width: 540px; margin: auto; text-align: center; }
+
+.scratch-card {
+  position: relative;
+  margin: 22px auto;
+  height: 200px;
+  border-radius: 25px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #f4e2c7;
+  box-shadow: var(--shadow);
+}
+
+#scratchMessage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  color: #5b2b3e;
+  font: 600 1.7rem "Dancing Script",cursive;
+}
+
+#scratchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity .5s;
+}
+
+#scratchCanvas.cleared { opacity: 0; pointer-events: none; }
+
+/* GALLERY */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 17px;
+}
+
+.gallery-item {
+  height: 245px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(232,201,154,.3);
+  padding: 5px;
+  background: linear-gradient(145deg,rgba(232,201,154,.2),rgba(169,79,112,.1));
+  cursor: zoom-in;
+  transition: .35s;
+}
+
+.gallery-item:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform .6s;
+}
+
+.gallery-item:hover img { transform: scale(1.08); }
+
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: none;
+  place-items: center;
+  padding: 25px;
+  background: rgba(0,0,0,.94);
+  backdrop-filter: blur(12px);
+}
+
+.lightbox.active { display: grid; }
+
+.lightbox img {
+  max-width: min(90vw,900px);
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 0 60px rgba(231,197,138,.15);
+}
+
+.lightbox button {
+  position: absolute;
+  top: 22px;
+  right: 25px;
+  border: 0;
+  color: white;
+  background: transparent;
+  font-size: 2.4rem;
+  cursor: pointer;
+}
+
+/* MODALS */
+
+.magic-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition: .35s;
+}
+
+.magic-modal.active { opacity: 1; visibility: visible; }
+
+.magic-content {
+  width: min(500px,100%);
+  padding: 42px 35px;
+  text-align: center;
+  background: linear-gradient(145deg,#351b2a,#160c14);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.magic-content h2 {
+  color: var(--gold-light);
+  font: 600 2rem "Playfair Display",serif;
+  margin-bottom: 17px;
+}
+
+.magic-content p { color: var(--muted); line-height: 1.9; margin-bottom: 25px; }
+
+/* POPUP */
+
+#popup-love {
+  position: fixed;
+  z-index: 5;
+  bottom: 20px;
+  right: 20px;
+  max-width: 310px;
+  padding: 15px 19px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(35,17,27,.94);
+  color: var(--gold-light);
+  opacity: 0;
+  transition: .5s;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+}
+
+footer { padding: 85px 20px 40px; text-align: center; color: var(--muted); }
+
+footer strong {
+  display: block;
+  color: var(--gold-light);
+  font: 600 2.6rem "Dancing Script",cursive;
+  margin-bottom: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .quotes { grid-template-columns: repeat(2,1fr); }
+  .memory-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .gallery-grid { grid-template-columns: repeat(3,1fr); }
+  .gallery-item { height: 220px; }
+}
+
+@media(max-width:560px) {
+  .section { padding-top: 70px; }
+  .hero { min-height: 92svh; }
+  .hero::before { left: -15px; top: 12%; font-size: 6rem; }
+  .hero::after { right: -15px; font-size: 6rem; }
+  .counter-grid { grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 35px; }
+  .counter-box { padding: 21px 8px; border-radius: 18px; }
+  .count { font-size: 2.8rem; }
+  .photo-card { width: 225px; height: 305px; }
+  .quotes { grid-template-columns: 1fr; }
+  .quote-card { min-height: auto; }
+  .memory-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+  .memory-front,.memory-back { border-radius: 12px; }
+  .gallery-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .gallery-item { height: 190px; }
+  .letter-envelope,.letter-paper { padding: 27px 20px; }
+  .letter-paper p { font-size: .94rem; }
+  .magic-content { padding: 32px 23px; }
+  .timeline-item { padding-left: 48px; }
+  #popup-love { left: 12px; right: 12px; bottom: 12px; max-width: none; text-align: center; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- AUDIO -->
+<audio id="bg-music" loop>
+  <source src="music/AUDIO.mp3" type="audio/mpeg">
+</audio>
 
-    <audio id="bg-music" loop>
-        <source src="AUDIO.mp3" type="audio/mpeg">
-    </audio>
+<div class="stars" aria-hidden="true"></div>
+<div class="hearts" aria-hidden="true"></div>
 
-    <!-- EFFECTS -->
-
-    <div class="stars"></div>
-
-    <div class="glow"></div>
-
-    <div class="hearts"></div>
-
-    <!-- OVERLAY -->
-
-    <div id="rifu-overlay">
-
-        <h1 class="rifu-title">
-            Nishu ❤️ Rinuh
-        </h1>
-
-        <button class="start-btn" onclick="startExperience()">
-            Start Our Love Story ✨
-        </button>
-
-    </div>
-
-    <!-- MAIN -->
-
-    <div id="main-content">
-
-        <!-- HERO -->
-
-       <!-- HERO SECTION -->
-<div class="hero-section">
-
-    <!-- Floating Glow -->
-    <div class="bg-glow glow1"></div>
-    <div class="bg-glow glow2"></div>
-    <div class="bg-glow glow3"></div>
-
-    <!-- Particles -->
-    <div class="particles"></div>
-
-    <div class="hero-content">
-
-        <p class="top-text">MY UNIVERSE</p>
-
-        <h1 class="main-title">
-            Since May 8, 2025
-        </h1>
-
-        <div class="counter-grid">
-
-            <div class="counter-box">
-                <span id="d" class="count">382</span>
-                <p>DAYS</p>
-            </div>
-
-            <div class="counter-box">
-                <span id="h" class="count">10</span>
-                <p>HOURS</p>
-            </div>
-
-            <div class="counter-box">
-                <span id="m" class="count">54</span>
-                <p>MINUTES</p>
-            </div>
-
-            <div class="counter-box">
-                <span id="s" class="count">15</span>
-                <p>SECONDS</p>
-            </div>
-
-        </div>
-
-        <p class="bottom-text">
-            EVERY SECOND WITH YOU COUNTS.
-        </p>
-
-    </div>
+<!-- OPENING SCREEN -->
+<div id="rifu-overlay">
+  <p class="intro-kicker">A little world made for you</p>
+  <h1 class="rifu-title">Nishu <span class="intro-heart">♥</span> Rinuh</h1>
+  <p class="intro-sub">One story. Two hearts. A thousand memories.</p>
+  <button class="primary-btn" onclick="startExperience()">Enter Our Love Story ✨</button>
 </div>
 
-
-        <!-- PHOTOS -->
-
-        <div class="container">
-
-            <h2 class="sec-title">
-                Our Beautiful Memories 💙
-            </h2>
-
-        </div>
-
-        <div class="photo-track">
-
-            <div class="photo-slider">
-
-                <!-- EXISTING IMAGES -->
-
-                <div class="photo-card"><img src="img1.jpeg"></div>
-                <div class="photo-card"><img src="img2.jpeg"></div>
-                <div class="photo-card"><img src="img3.jpeg"></div>
-                <div class="photo-card"><img src="img4.jpeg"></div>
-                <div class="photo-card"><img src="img5.jpeg"></div>
-                <div class="photo-card"><img src="img6.jpeg"></div>
-                <div class="photo-card"><img src="img7.jpeg"></div>
-                <div class="photo-card"><img src="img9.jpeg"></div>
-
-                <!-- DUPLICATE -->
-
-                <div class="photo-card"><img src="img1.jpeg"></div>
-                <div class="photo-card"><img src="img2.jpeg"></div>
-                <div class="photo-card"><img src="img3.jpeg"></div>
-                <div class="photo-card"><img src="img4.jpeg"></div>
-                <div class="photo-card"><img src="img5.jpeg"></div>
-                <div class="photo-card"><img src="img6.jpeg"></div>
-                <div class="photo-card"><img src="img7.jpeg"></div>
-                <div class="photo-card"><img src="img9.jpeg"></div>
-
-            </div>
-
-        </div>
-
-        <!-- QUOTES -->
-
-        <div class="container">
-
-            <h2 class="sec-title">
-                Why I Love You 💖
-            </h2>
-
-            <div class="quotes">
-
-                <div class="quote-card">
-                    <h3>Your Smile 😊</h3>
-                    <p>Your smile can fix every bad day in my life.</p>
-                </div>
-
-                <div class="quote-card">
-                    <h3>Your Eyes ✨</h3>
-                    <p>I can stare at your eyes forever and still never get bored.</p>
-                </div>
-
-                <div class="quote-card">
-                    <h3>Your Presence 🌌</h3>
-                    <p>Even silence feels beautiful when you are beside me.</p>
-                </div>
-
-                <div class="quote-card">
-                    <h3>Your Love ❤️</h3>
-                    <p>You are my peace, happiness and favorite person.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- BUTTONS -->
-
-        <div class="magic-buttons">
-
-            <button class="magic-btn" onclick="openMagic('hug')">
-                Send Hug 🤍
-            </button>
-
-            <button class="magic-btn" onclick="openMagic('kiss')">
-                Send Kiss 💋
-            </button>
-
-            <button class="magic-btn" onclick="openMagic('love')">
-                Love Message ❤️
-            </button>
-
-            <button class="magic-btn" onclick="openMagic('secret')">
-                Secret 💌
-            </button>
-
-        </div>
-
-        <!-- GAME -->
-
-        <div class="container">
-
-            <h2 class="sec-title">
-                Catch My Love 💙
-            </h2>
-
-            <div class="game-box" id="gameArea">
-
-                <div id="movingHeart">💙</div>
-
-            </div>
-
-            <h2 id="scoreText">
-                Score : 0 ❤️
-            </h2>
-
-        </div>
-
-        <!-- MEMORY GAME -->
-
-        <div class="container">
-
-            <h2 class="sec-title">
-                Our Memory Game 🧠❤️
-            </h2>
-
-            <div style="
-                display:flex;
-                justify-content:center;
-                gap:30px;
-                flex-wrap:wrap;
-                margin-bottom:30px;
-                color:#7fdfff;
-            ">
-                <div>Moves : <span id="moves">0</span></div>
-                <div>Matches : <span id="matches">0</span>/8</div>
-            </div>
-
-            <div class="memory-grid" id="memoryGrid"></div>
-
-        </div>
-
-    </div>
-
-    <!-- POPUP -->
-
-    <div id="popup-love"></div>
-
-    <!-- MODALS -->
-
-    <div class="magic-modal" id="magicModal">
-
-        <div class="magic-content">
-
-            <div id="magicText"></div>
-
-            <button class="magic-btn" onclick="closeMagic()">
-                Close
-            </button>
-
-        </div>
-
-    </div>
-
-    <div class="magic-modal" id="memoryWinModal">
-
-        <div class="magic-content">
-
-            <h2 style="margin-bottom:20px; color:#7fdfff;">
-                You Won ❤️
-            </h2>
-
-            <p style="line-height:1.8; margin-bottom:20px;">
-                🥺 You unlocked all our beautiful memories.<br>
-                Forever with you is my favorite place 💙
-            </p>
-
-            <button class="magic-btn" onclick="closeMemoryWin()">
-                Close ✨
-            </button>
-
-        </div>
-
-    </div>
-
-    <!-- SCRIPT -->
-
-    <script>
-
-        // START EXPERIENCE
-
-        function startExperience(){
-
-            document.getElementById("rifu-overlay").style.opacity="0";
-
-            setTimeout(()=>{
-                document.getElementById("rifu-overlay").style.display="none";
-            },1500);
-
-            document.getElementById("main-content")
-            .classList.add("visible");
-
-            const music=document.getElementById("bg-music");
-
-            music.volume=0.5;
-
-            music.play();
-
-            confetti({
-                particleCount:300,
-                spread:180
-            });
-
-        }
-
-        // TIMER
-
-        const start=new Date("2025-05-08T00:00:00");
-
-        setInterval(()=>{
-
-            const now=new Date();
-
-            const diff=now-start;
-
-            document.getElementById("d").innerText=
-            Math.floor(diff/86400000);
-
-            document.getElementById("h").innerText=
-            Math.floor((diff%86400000)/3600000);
-
-            document.getElementById("m").innerText=
-            Math.floor((diff%3600000)/60000);
-
-            document.getElementById("s").innerText=
-            Math.floor((diff%60000)/1000);
-
-        },1000);
-
-        // POPUPS
-
-        const messages=[
-            "❤️ You are my favorite person.",
-            "💙 Forever isn't enough with you.",
-            "✨ Every heartbeat reminds me of you.",
-            "🥺 You are my peace.",
-            "💋 I fall for you every day.",
-            "🌌 You are my safe place."
-        ];
-
-        setInterval(()=>{
-
-            const popup=document.getElementById("popup-love");
-
-            popup.innerHTML=
-            messages[Math.floor(Math.random()*messages.length)];
-
-            popup.style.opacity="1";
-
-            setTimeout(()=>{
-                popup.style.opacity="0";
-            },4000);
-
-        },7000);
-
-        // HEARTS
-
-        setInterval(()=>{
-
-            const heart=document.createElement("div");
-
-            heart.classList.add("heart");
-
-            heart.innerHTML="💙";
-
-            heart.style.left=Math.random()*100+"vw";
-
-            heart.style.fontSize=
-            (Math.random()*20+15)+"px";
-
-            heart.style.animationDuration=
-            (Math.random()*4+4)+"s";
-
-            document.querySelector(".hearts")
-            .appendChild(heart);
-
-            setTimeout(()=>{
-                heart.remove();
-            },8000);
-
-        },400);
-
-        // STARS
-
-        for(let i=0;i<120;i++){
-
-            const star=document.createElement("div");
-
-            star.classList.add("star");
-
-            star.style.left=Math.random()*100+"vw";
-
-            star.style.top=Math.random()*100+"vh";
-
-            star.style.animationDuration=
-            (Math.random()*3+2)+"s";
-
-            document.querySelector(".stars")
-            .appendChild(star);
-
-        }
-
-        // MAGIC BUTTONS
-
-        function openMagic(type){
-
-            const modal=document.getElementById("magicModal");
-
-            const text=document.getElementById("magicText");
-
-            if(type==="hug"){
-                text.innerHTML=
-                "🤍 If I hug you once, I’ll never want to let go.";
-            }
-
-            if(type==="kiss"){
-                text.innerHTML=
-                "💋 A million kisses for the prettiest girl in my universe.";
-            }
-
-            if(type==="love"){
-                text.innerHTML=
-                "❤️ You are the reason my life feels magical every day.";
-            }
-
-            if(type==="secret"){
-                text.innerHTML=
-                "💌 Rinuoo... I Love Youuhh Forever 😘";
-            }
-
-            modal.classList.add("active");
-
-            confetti({
-                particleCount:120,
-                spread:90
-            });
-
-        }
-
-        function closeMagic(){
-
-            document.getElementById("magicModal")
-            .classList.remove("active");
-
-        }
-
-        // CATCH MY LOVE GAME
-
-        let score=0;
-
-        const heart=document.getElementById("movingHeart");
-
-        function moveHeart(){
-
-            const game=document.getElementById("gameArea");
-
-            const x=Math.random()*(game.clientWidth-60);
-
-            const y=Math.random()*(game.clientHeight-60);
-
-            heart.style.left=x+"px";
-
-            heart.style.top=y+"px";
-
-        }
-
-        heart.addEventListener("click",()=>{
-
-            score++;
-
-            document.getElementById("scoreText")
-            .innerHTML="Score : "+score+" ❤️";
-
-            moveHeart();
-
-            confetti({
-                particleCount:40,
-                spread:50
-            });
-
-        });
-
-        moveHeart();
-
-        // MEMORY GAME
-
-        const memoryImages=[
-
-            "images/img1.jpeg",
-            "images/img2.jpeg",
-            "images/img3.jpeg",
-            "images/img4.jpeg",
-            "images/img5.jpeg",
-            "images/img6.jpeg",
-            "images/img7.jpeg",
-            "images/img9.jpeg"
-
-        ];
-
-        let gameImages=[...memoryImages,...memoryImages];
-
-        gameImages.sort(()=>Math.random()-0.5);
-
-        const memoryGrid=document.getElementById("memoryGrid");
-
-        let firstCard=null;
-        let secondCard=null;
-
-        let lockBoard=false;
-
-        let moves=0;
-        let matches=0;
-
-        gameImages.forEach((img)=>{
-
-            const card=document.createElement("div");
-
-            card.classList.add("memory-card");
-
-            card.dataset.image=img;
-
-            card.innerHTML=`
-
-                <div class="memory-front">
-                    💙
-                </div>
-
-                <div class="memory-back">
-                    <img src="${img}">
-                </div>
-
-            `;
-
-            card.addEventListener("click",flipCard);
-
-            memoryGrid.appendChild(card);
-
-        });
-
-        function flipCard(){
-
-            if(lockBoard) return;
-
-            if(this===firstCard) return;
-
-            this.classList.add("flip");
-
-            if(!firstCard){
-
-                firstCard=this;
-                return;
-
-            }
-
-            secondCard=this;
-
-            moves++;
-
-            document.getElementById("moves")
-            .innerText=moves;
-
-            checkMatch();
-
-        }
-
-        function checkMatch(){
-
-            const isMatch=
-            firstCard.dataset.image===
-            secondCard.dataset.image;
-
-            if(isMatch){
-
-                disableCards();
-
-            }else{
-
-                unflipCards();
-
-            }
-
-        }
-
-        function disableCards(){
-
-            firstCard.classList.add("matched");
-
-            secondCard.classList.add("matched");
-
-            matches++;
-
-            document.getElementById("matches")
-            .innerText=matches;
-
-            confetti({
-                particleCount:50,
-                spread:70
-            });
-
-            resetBoard();
-
-            if(matches===8){
-
-                setTimeout(()=>{
-
-                    document.getElementById("memoryWinModal")
-                    .classList.add("active");
-
-                    confetti({
-                        particleCount:400,
-                        spread:180
-                    });
-
-                },700);
-
-            }
-
-        }
-
-        function unflipCards(){
-
-            lockBoard=true;
-
-            setTimeout(()=>{
-
-                firstCard.classList.remove("flip");
-
-                secondCard.classList.remove("flip");
-
-                resetBoard();
-
-            },1000);
-
-        }
-
-        function resetBoard(){
-
-            [firstCard,secondCard]=[null,null];
-
-            lockBoard=false;
-
-        }
-
-        function closeMemoryWin(){
-
-            document.getElementById("memoryWinModal")
-            .classList.remove("active");
-
-        }
-
-    </script>
-
-</body>
-
-</html>
-=======
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#10080d" />
-  <title>Nishu & Rinuh | Forever ❤️</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-  <style>
-    :root {
-      --bg: #10080d;
-      --bg-soft: #1a0d15;
-      --panel: rgba(255, 245, 238, .055);
-      --gold: #e7c58a;
-      --gold-light: #f8e5bd;
-      --pink: #e98da9;
-      --rose: #a94f70;
-      --text: #fff7f2;
-      --muted: #cbb9bd;
-      --line: rgba(231, 197, 138, .2);
-      --shadow: 0 24px 70px rgba(0,0,0,.38);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--text);
-      font-family: "DM Sans", sans-serif;
-      background:
-        radial-gradient(ellipse at 12% 8%, rgba(145,54,88,.22), transparent 35%),
-        radial-gradient(ellipse at 88% 48%, rgba(142,100,57,.12), transparent 38%),
-        linear-gradient(180deg, #10080d, #1a0d15 48%, #0b070b);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background-image: radial-gradient(rgba(248,229,189,.45) .7px, transparent .7px);
-      background-size: 78px 78px;
-      opacity: .12;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .stars, .hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 2;
-    }
-
-    .star {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      border-radius: 50%;
-      background: #fff2d8;
-      animation: twinkle 3.5s ease-in-out infinite;
-    }
-
-    @keyframes twinkle {
-      0%,100% {
-        opacity: .15;
-        transform: scale(.7);
-      }
-      50% {
-        opacity: .9;
-        transform: scale(1.4);
-      }
-    }
-
-    .heart {
-      position: absolute;
-      bottom: -30px;
-      color: var(--pink);
-      animation: floatHeart linear forwards;
-      filter: drop-shadow(0 0 8px rgba(233,141,169,.5));
-    }
-
-    @keyframes floatHeart {
-      to {
-        transform: translateY(-110vh) rotate(25deg);
-        opacity: 0;
-      }
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: .32em;
-      font-size: .72rem;
-      font-weight: 700;
-    }
-
-    .section {
-      padding: 82px 0 20px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 38px;
-    }
-
-    .section-heading h2 {
-      font: 600 clamp(2rem, 5vw, 3.25rem)/1.15 "Playfair Display", serif;
-      color: var(--gold-light);
-      margin: 12px 0;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 620px;
-      margin: auto;
-    }
-
-    .gold-line {
-      width: 62px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 18px auto;
-    }
-
-    .primary-btn, .soft-btn {
-      border: 1px solid rgba(248,229,189,.45);
-      border-radius: 999px;
-      padding: 14px 24px;
-      cursor: pointer;
-      transition: .3s ease;
-      letter-spacing: .03em;
-    }
-
-    .primary-btn {
-      color: #211219;
-      font-weight: 700;
-      background: linear-gradient(135deg, #f4ddb0, #d6a86b);
-      box-shadow: 0 8px 30px rgba(214,168,107,.2);
-    }
-
-    .soft-btn {
-      color: var(--gold-light);
-      background: rgba(255,255,255,.04);
-    }
-
-    .primary-btn:hover, .soft-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 35px rgba(214,168,107,.22);
-    }
-
-    /* OPENING SCREEN */
-
-    #rifu-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 24px;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(150,65,93,.25), transparent 38%),
-        linear-gradient(145deg, #170b12, #090609);
-      transition: opacity 1.2s ease, visibility 1.2s ease;
-    }
-
-    #rifu-overlay.hide {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .intro-kicker {
-      color: var(--gold);
-      letter-spacing: .4em;
-      font-size: .7rem;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .rifu-title {
-      font: 700 clamp(3.2rem, 10vw, 7rem)/1.05 "Dancing Script", cursive;
-      color: var(--gold-light);
-      text-shadow: 0 0 40px rgba(233,141,169,.28);
-    }
-
-    .intro-heart {
-      color: var(--pink);
-      display: inline-block;
-      animation: heartbeat 1.4s infinite;
-    }
-
-    @keyframes heartbeat {
-      0%,100% { transform: scale(1); }
-      15% { transform: scale(1.2); }
-      30% { transform: scale(1); }
-      45% { transform: scale(1.13); }
-    }
-
-    .intro-sub {
-      color: var(--muted);
-      margin: 20px 0 30px;
-      letter-spacing: .08em;
-    }
-
-    #main-content {
-      opacity: 0;
-      transition: opacity 1.2s ease;
-    }
-
-    #main-content.visible {
-      opacity: 1;
-    }
-
-    /* HERO AND RELATIONSHIP COUNTER */
-
-    .hero {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      position: relative;
-      padding: 90px 0 70px;
-      background: radial-gradient(ellipse at 50% 25%, rgba(135,55,83,.22), transparent 55%);
-    }
-
-    .hero-content {
-      width: min(1050px, 90%);
-      margin: auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero h1 {
-      font: 600 clamp(2.8rem, 8vw, 6.2rem)/1.08 "Playfair Display", serif;
-      color: var(--gold-light);
-      margin: 22px 0 16px;
-      text-shadow: 0 0 45px rgba(231,197,138,.12);
-    }
-
-    .hero-script {
-      color: var(--pink);
-      font: 600 clamp(1.7rem, 4vw, 2.7rem) "Dancing Script", cursive;
-    }
-
-    .hero-copy {
-      max-width: 620px;
-      margin: 0 auto;
-      color: var(--muted);
-      line-height: 1.9;
-    }
-
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-      margin: 48px 0 30px;
-    }
-
-    .counter-box, .glass-card {
-      background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      backdrop-filter: blur(16px);
-      box-shadow: var(--shadow);
-    }
-
-    .counter-box {
-      padding: 25px 12px;
-    }
-
-    .count {
-      display: block;
-      color: var(--gold-light);
-      font: 600 clamp(2.3rem, 5vw, 4rem) "Playfair Display", serif;
-    }
-
-    .counter-box span:last-child {
-      color: var(--muted);
-      font-size: .7rem;
-      letter-spacing: .22em;
-    }
-
-    .hero-note {
-      color: var(--gold);
-      letter-spacing: .2em;
-      font-size: .75rem;
-      text-transform: uppercase;
-    }
-
-    .scroll-cue {
-      display: inline-block;
-      margin-top: 40px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .8rem;
-    }
-
-    /* PHOTO SLIDER */
-
-    .photo-track {
-      overflow: hidden;
-      padding: 10px 0 25px;
-    }
-
-    .photo-slider {
-      display: flex;
-      gap: 20px;
-      width: max-content;
-      animation: scrollPhotos 65s linear infinite;
-    }
-
-    .photo-slider:hover {
-      animation-play-state: paused;
-    }
-
-    @keyframes scrollPhotos {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    .photo-card {
-      width: 260px;
-      height: 350px;
-      flex: 0 0 auto;
-      overflow: hidden;
-      border-radius: 22px;
-      border: 1px solid var(--line);
-      position: relative;
-      cursor: zoom-in;
-      box-shadow: var(--shadow);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .7s;
-    }
-
-    .photo-card:hover img {
-      transform: scale(1.08);
-    }
-
-    .photo-card::after {
-      content: "♡";
-      position: absolute;
-      right: 15px;
-      bottom: 10px;
-      color: white;
-      font-size: 1.7rem;
-      text-shadow: 0 2px 12px #000;
-    }
-
-    /* LOVE QUOTES */
-
-    .quotes {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .quote-card {
-      padding: 26px;
-      min-height: 190px;
-    }
-
-    .quote-card h3 {
-      color: var(--gold);
-      font: 600 1.25rem "Playfair Display", serif;
-      margin-bottom: 13px;
-    }
-
-    .quote-card p {
-      color: var(--muted);
-      line-height: 1.8;
-      font-size: .94rem;
-    }
-
-    /* MAGIC BUTTONS */
-
-    .magic-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 32px;
-    }
-
-    /* CATCH MY LOVE GAME */
-
-    .game-box {
-      max-width: 700px;
-      height: 280px;
-      margin: 30px auto 15px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 26px;
-      border: 1px solid var(--line);
-      background: radial-gradient(circle at center, rgba(169,79,112,.18), rgba(255,255,255,.025));
-    }
-
-    #movingHeart {
-      position: absolute;
-      left: 45%;
-      top: 42%;
-      font-size: 2.8rem;
-      cursor: pointer;
-      user-select: none;
-      filter: drop-shadow(0 0 14px var(--pink));
-      transition: left .18s, top .18s;
-    }
-
-    #scoreText {
-      text-align: center;
-      color: var(--gold-light);
-      font: 500 1.2rem "Playfair Display", serif;
-    }
-
-    /* MEMORY GAME */
-
-    .memory-stats {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 28px;
-      color: var(--gold);
-      margin-bottom: 25px;
-    }
-
-    .memory-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 13px;
-      max-width: 900px;
-      margin: auto;
-    }
-
-    .memory-card {
-      aspect-ratio: 1;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform .55s;
-      cursor: pointer;
-      border-radius: 16px;
-    }
-
-    .memory-card.flip {
-      transform: rotateY(180deg);
-    }
-
-    .memory-front, .memory-back {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      border-radius: 16px;
-      backface-visibility: hidden;
-    }
-
-    .memory-front {
-      display: grid;
-      place-items: center;
-      color: #2b1720;
-      font-size: 2rem;
-      background: linear-gradient(145deg, #f4ddb0, #bd7d7e);
-      border: 1px solid rgba(255,255,255,.4);
-    }
-
-    .memory-back {
-      transform: rotateY(180deg);
-      border: 1px solid var(--line);
-    }
-
-    .memory-back img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .memory-card.matched {
-      cursor: default;
-      animation: matchedGlow 1s alternate infinite;
-      pointer-events: none;
-    }
-
-    @keyframes matchedGlow {
-      to { box-shadow: 0 0 22px rgba(231,197,138,.65); }
-    }
-
-    /* LOVE LETTER */
-
-    .letter-envelope {
-      max-width: 680px;
-      margin: auto;
-      padding: 38px;
-      text-align: center;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .letter-envelope .seal {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      margin: 22px auto;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #e7c58a, #a94f70);
-      color: #27131b;
-      font-size: 1.5rem;
-      box-shadow: 0 0 30px rgba(233,141,169,.2);
-    }
-
-    .letter-paper {
-      display: none;
-      max-width: 680px;
-      margin: 18px auto 0;
-      padding: 34px;
-      border-radius: 20px;
-      background: #f5e9d8;
-      color: #402631;
-      text-align: left;
-      box-shadow: var(--shadow);
-    }
-
-    .letter-paper.open {
-      display: block;
-      animation: letterIn .65s ease both;
-    }
-
-    .letter-paper h3 {
-      font: 700 2rem "Dancing Script", cursive;
-      color: #8b3f5b;
-      margin-bottom: 16px;
-    }
-
-    .letter-paper p {
-      font: 1rem/1.9 "Playfair Display", serif;
-      white-space: pre-line;
-    }
-
-    @keyframes letterIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(.97);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    /* MEMORY TIMELINE */
-
-    .timeline {
-      max-width: 760px;
-      margin: auto;
-      position: relative;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 18px;
-      top: 5px;
-      bottom: 5px;
-      width: 1px;
-      background: linear-gradient(var(--gold), var(--rose), transparent);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding: 0 0 28px 58px;
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: 10px;
-      top: 7px;
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      background: var(--gold);
-      border: 4px solid #4a2937;
-      box-shadow: 0 0 15px rgba(231,197,138,.45);
-    }
-
-    .timeline-card {
-      padding: 22px 25px;
-    }
-
-    .timeline-card time {
-      color: var(--gold);
-      letter-spacing: .15em;
-      font-size: .72rem;
-      text-transform: uppercase;
-    }
-
-    .timeline-card h3 {
-      color: var(--gold-light);
-      font: 600 1.3rem "Playfair Display", serif;
-      margin: 8px 0;
-    }
-
-    .timeline-card p {
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    /* SCRATCH CARD */
-
-    .scratch-wrap {
-      max-width: 540px;
-      margin: auto;
-      text-align: center;
-    }
-
-    .scratch-card {
-      position: relative;
-      margin: 22px auto;
-      height: 190px;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #f4e2c7;
-    }
-
-    #scratchMessage {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 25px;
-      color: #5b2b3e;
-      font: 600 1.6rem "Dancing Script", cursive;
-    }
-
-    #scratchCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: crosshair;
-      transition: opacity .5s;
-    }
-
-    #scratchCanvas.cleared {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* PHOTO GALLERY */
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .gallery-item {
-      height: 230px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      cursor: zoom-in;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .5s;
-    }
-
-    .gallery-item:hover img {
-      transform: scale(1.08);
-    }
-
-    /* LIGHTBOX */
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 10002;
-      display: none;
-      place-items: center;
-      padding: 25px;
-      background: rgba(0,0,0,.92);
-    }
-
-    .lightbox.active {
-      display: grid;
-    }
-
-    .lightbox img {
-      max-width: min(90vw, 900px);
-      max-height: 82vh;
-      object-fit: contain;
-      border-radius: 14px;
-      box-shadow: 0 0 60px rgba(231,197,138,.15);
-    }
-
-    .lightbox button {
-      position: absolute;
-      top: 22px;
-      right: 25px;
-      border: 0;
-      color: white;
-      background: transparent;
-      font-size: 2.2rem;
-      cursor: pointer;
-    }
-
-    /* MODALS */
-
-    .magic-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 10001;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: rgba(0,0,0,.78);
-      backdrop-filter: blur(12px);
-      opacity: 0;
-      visibility: hidden;
-      transition: .35s;
-    }
-
-    .magic-modal.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .magic-content {
-      width: min(500px, 100%);
-      padding: 38px;
-      text-align: center;
-      background: linear-gradient(145deg, #2a1722, #120b12);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .magic-content h2 {
-      color: var(--gold-light);
-      font: 600 2rem "Playfair Display", serif;
-      margin-bottom: 15px;
-    }
-
-    .magic-content p {
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 22px;
-    }
-
-    /* FLOATING LOVE MESSAGE */
-
-    #popup-love {
-      position: fixed;
-      z-index: 5;
-      bottom: 20px;
-      right: 20px;
-      max-width: 310px;
-      padding: 14px 18px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(35,17,27,.92);
-      color: var(--gold-light);
-      opacity: 0;
-      transition: .5s;
-      pointer-events: none;
-      box-shadow: var(--shadow);
-    }
-
-    footer {
-      padding: 70px 20px 35px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    footer strong {
-      display: block;
-      color: var(--gold-light);
-      font: 600 2rem "Dancing Script", cursive;
-      margin-bottom: 10px;
-    }
-
-    /* RESPONSIVE DESIGN */
-
-    @media (max-width: 850px) {
-      .quotes {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .memory-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .gallery-item {
-        height: 210px;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .section {
-        padding-top: 62px;
-      }
-
-      .counter-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        margin-top: 32px;
-      }
-
-      .counter-box {
-        padding: 20px 8px;
-        border-radius: 18px;
-      }
-
-      .count {
-        font-size: 2.8rem;
-      }
-
-      .photo-card {
-        width: 220px;
-        height: 300px;
-      }
-
-      .quotes, .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .memory-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 9px;
-      }
-
-      .memory-front, .memory-back {
-        border-radius: 12px;
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 9px;
-      }
-
-      .gallery-item {
-        height: 190px;
-      }
-
-      .letter-envelope, .letter-paper {
-        padding: 25px 20px;
-      }
-
-      .magic-content {
-        padding: 30px 22px;
-      }
-
-      .timeline-item {
-        padding-left: 48px;
-      }
-
-      #popup-love {
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-        max-width: none;
-        text-align: center;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <!-- BACKGROUND MUSIC -->
-  <audio id="bg-music" loop>
-    <source src="music/AUDIO.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- BACKGROUND EFFECTS -->
-  <div class="stars" aria-hidden="true"></div>
-  <div class="hearts" aria-hidden="true"></div>
-
-  <!-- OPENING SCREEN -->
-  <div id="rifu-overlay">
-    <p class="intro-kicker">A little world made for you</p>
-
-    <h1 class="rifu-title">
-      Nishu <span class="intro-heart">♥</span> Rinuh
-    </h1>
-
-    <p class="intro-sub">
-      One story. Two hearts. A thousand memories.
+<main id="main-content">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">My universe · My favourite person</p>
+    <h1>Since May 8, 2025</h1>
+    <p class="hero-script">Every second is a little forever with you.</p>
+    <div class="gold-line"></div>
+    <p class="hero-copy">
+      Some people make life beautiful just by being in it.
+      You are that person in my story, today and always.
     </p>
 
-    <button class="primary-btn" onclick="startExperience()">
-      Enter Our Love Story ✨
-    </button>
+    <div class="counter-grid">
+      <div class="counter-box"><span id="d" class="count">0</span><span>DAYS</span></div>
+      <div class="counter-box"><span id="h" class="count">0</span><span>HOURS</span></div>
+      <div class="counter-box"><span id="m" class="count">0</span><span>MINUTES</span></div>
+      <div class="counter-box"><span id="s" class="count">0</span><span>SECONDS</span></div>
+    </div>
+
+    <p class="hero-note">Every second with you counts ♡</p>
+    <a class="scroll-cue" href="#memories">Scroll to explore ↓</a>
+  </div>
+</header>
+
+<!-- PHOTO SLIDER -->
+<section class="section" id="memories">
+  <div class="container section-heading">
+    <span class="eyebrow">Little pieces of forever</span>
+    <h2>Our Beautiful Memories</h2>
+    <p>Every picture holds a moment. Every moment holds a feeling.</p>
   </div>
 
-  <!-- MAIN WEBSITE -->
-  <main id="main-content">
+  <div class="photo-track">
+    <div class="photo-slider" id="photoSlider">
+      <div class="photo-card"><img src="images/img1.jpeg" alt="Our memory 1"></div>
+      <div class="photo-card"><img src="images/img11.jpeg" alt="Our memory 2"></div>
+      <div class="photo-card"><img src="images/img12.jpeg" alt="Our memory 3"></div>
+      <div class="photo-card"><img src="images/img13.jpeg" alt="Our memory 4"></div>
+      <div class="photo-card"><img src="images/img14.jpeg" alt="Our memory 5"></div>
+      <div class="photo-card"><img src="images/img10.jpeg" alt="Our memory 6"></div>
+      <div class="photo-card"><img src="images/img9.jpeg" alt="Our memory 7"></div>
+      <div class="photo-card"><img src="images/img7.jpeg" alt="Our memory 8"></div>
+      <div class="photo-card"><img src="images/img6.jpeg" alt="Our memory 9"></div>
+      <div class="photo-card"><img src="images/img4.jpeg" alt="Our memory 10"></div>
+      <div class="photo-card"><img src="images/img3.jpeg" alt="Our memory 11"></div>
+      <div class="photo-card"><img src="images/img2.jpeg" alt="Our memory 12"></div>
+    </div>
+  </div>
+</section>
 
-    <!-- HERO SECTION -->
-    <header class="hero">
-      <div class="hero-content">
+<!-- LOVE QUOTES -->
+<section class="section container">
+  <div class="section-heading">
+    <span class="eyebrow">A thousand little reasons</span>
+    <h2>Why I Love You</h2>
+  </div>
 
-        <p class="eyebrow">
-          My universe · My favourite person
-        </p>
+  <div class="quotes">
+    <article class="quote-card glass-card">
+      <h3>Your Smile ✨</h3>
+      <p>Your smile can turn even my hardest day into a beautiful one.</p>
+    </article>
+    <article class="quote-card glass-card">
+      <h3>Your Eyes 🌙</h3>
+      <p>I could look into your eyes forever and still find something new.</p>
+    </article>
+    <article class="quote-card glass-card">
+      <h3>Your Presence 🤍</h3>
+      <p>Even silence feels special when you are beside me.</p>
+    </article>
+    <article class="quote-card glass-card">
+      <h3>Your Love ❤️</h3>
+      <p>You are my peace, my happiness and my favourite person.</p>
+    </article>
+  </div>
+</section>
 
-        <h1>Since May 8, 2025</h1>
+<!-- MAGIC BUTTONS -->
+<section class="section container">
+  <div class="section-heading">
+    <span class="eyebrow">A little magic</span>
+    <h2>Just for You</h2>
+    <p>Tap a button. I have a tiny reminder for you.</p>
+  </div>
 
-        <p class="hero-script">
-          Every second is a little forever with you.
-        </p>
+  <div class="magic-buttons">
+    <button class="primary-btn" onclick="openMagic('hug')">Send Hug 🤍</button>
+    <button class="soft-btn" onclick="openMagic('kiss')">Send Kiss 💋</button>
+    <button class="soft-btn" onclick="openMagic('love')">Love Message ❤️</button>
+    <button class="soft-btn" onclick="openMagic('secret')">Secret 💌</button>
+  </div>
+</section>
 
-        <div class="gold-line"></div>
+<!-- CATCH MY LOVE -->
+<section class="section container">
+  <div class="section-heading">
+    <span class="eyebrow">A tiny challenge</span>
+    <h2>Catch My Love 💗</h2>
+    <p>Can you catch this little heart?</p>
+  </div>
+  <div class="game-box" id="gameArea">
+    <div id="movingHeart" role="button" aria-label="Catch the heart">💗</div>
+  </div>
+  <h3 id="scoreText">Score: 0 ❤️</h3>
+</section>
 
-        <p class="hero-copy">
-          Some people make life beautiful just by being in it.
-          You are that person in my story, today and always.
-        </p>
+<!-- MEMORY GAME -->
+<section class="section container">
+  <div class="section-heading">
+    <span class="eyebrow">Find the matching moments</span>
+    <h2>Our Memory Game 🧠</h2>
+    <p>Turn over two cards and find all twelve matching photo pairs.</p>
+  </div>
 
-        <!-- RELATIONSHIP COUNTER -->
-        <div class="counter-grid">
+  <div class="memory-stats">
+    <div>Moves: <strong id="moves">0</strong></div>
+    <div>Matches: <strong id="matches">0</strong>/12</div>
+  </div>
 
-          <div class="counter-box">
-            <span id="d" class="count">0</span>
-            <span>DAYS</span>
-          </div>
+  <div class="memory-grid" id="memoryGrid"></div>
 
-          <div class="counter-box">
-            <span id="h" class="count">0</span>
-            <span>HOURS</span>
-          </div>
+  <div style="text-align:center;margin-top:25px">
+    <button class="soft-btn" onclick="restartMemoryGame()">Play Again ↻</button>
+  </div>
+</section>
 
-          <div class="counter-box">
-            <span id="m" class="count">0</span>
-            <span>MINUTES</span>
-          </div>
+<!-- LOVE LETTER -->
+<section class="section container" id="letter">
+  <div class="section-heading">
+    <span class="eyebrow">Written from my heart</span>
+    <h2>A Letter for You 💌</h2>
+    <p>There are things I want you to be able to read whenever you miss me.</p>
+  </div>
 
-          <div class="counter-box">
-            <span id="s" class="count">0</span>
-            <span>SECONDS</span>
-          </div>
+  <div class="letter-envelope glass-card" onclick="openLetter()">
+    <p class="eyebrow">To my favourite person</p>
+    <div class="seal">♥</div>
+    <h3 style="font:600 1.6rem 'Playfair Display',serif;color:var(--gold-light)">
+      A little letter, just for you
+    </h3>
+    <p style="color:var(--muted);margin-top:10px">Tap to open your letter</p>
+  </div>
 
-        </div>
-
-        <p class="hero-note">
-          Every second with you counts ♡
-        </p>
-
-        <a class="scroll-cue" href="#memories">
-          Scroll to explore ↓
-        </a>
-
-      </div>
-    </header>
-
-    <!-- PHOTO SLIDER -->
-    <section class="section" id="memories">
-
-      <div class="container section-heading">
-        <span class="eyebrow">Little pieces of forever</span>
-        <h2>Our Beautiful Memories</h2>
-        <p>Every picture holds a moment. Every moment holds a feeling.</p>
-      </div>
-
-      <div class="photo-track">
-        <div class="photo-slider" id="photoSlider">
-
-          <div class="photo-card"><img src="images/img1.jpeg" alt="Our memory 1"></div>
-          <div class="photo-card"><img src="images/img11.jpeg" alt="Our memory 2"></div>
-          <div class="photo-card"><img src="images/img12.jpeg" alt="Our memory 3"></div>
-          <div class="photo-card"><img src="images/img13.jpeg" alt="Our memory 4"></div>
-          <div class="photo-card"><img src="images/img14.jpeg" alt="Our memory 5"></div>
-          <div class="photo-card"><img src="images/img10.jpeg" alt="Our memory 6"></div>
-          <div class="photo-card"><img src="images/img9.jpeg" alt="Our memory 7"></div>
-          <div class="photo-card"><img src="images/img7.jpeg" alt="Our memory 8"></div>
-          <div class="photo-card"><img src="images/img6.jpeg" alt="Our memory 9"></div>
-          <div class="photo-card"><img src="images/img4.jpeg" alt="Our memory 10"></div>
-          <div class="photo-card"><img src="images/img3.jpeg" alt="Our memory 11"></div>
-          <div class="photo-card"><img src="images/img2.jpeg" alt="Our memory 12"></div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- LOVE QUOTES -->
-    <section class="section container">
-
-      <div class="section-heading">
-        <span class="eyebrow">A thousand little reasons</span>
-        <h2>Why I Love You</h2>
-      </div>
-
-      <div class="quotes">
-
-        <article class="quote-card glass-card">
-          <h3>Your Smile ✨</h3>
-          <p>Your smile can turn even my hardest day into a beautiful one.</p>
-        </article>
-
-        <article class="quote-card glass-card">
-          <h3>Your Eyes 🌙</h3>
-          <p>I could look into your eyes forever and still find something new.</p>
-        </article>
-
-        <article class="quote-card glass-card">
-          <h3>Your Presence 🤍</h3>
-          <p>Even silence feels special when you are beside me.</p>
-        </article>
-
-        <article class="quote-card glass-card">
-          <h3>Your Love ❤️</h3>
-          <p>You are my peace, my happiness and my favourite person.</p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- MAGIC BUTTONS -->
-    <section class="section container">
-
-      <div class="section-heading">
-        <span class="eyebrow">A little magic</span>
-        <h2>Just for You</h2>
-        <p>Tap a button. I have a tiny reminder for you.</p>
-      </div>
-
-      <div class="magic-buttons">
-
-        <button class="primary-btn" onclick="openMagic('hug')">
-          Send Hug 🤍
-        </button>
-
-        <button class="soft-btn" onclick="openMagic('kiss')">
-          Send Kiss 💋
-        </button>
-
-        <button class="soft-btn" onclick="openMagic('love')">
-          Love Message ❤️
-        </button>
-
-        <button class="soft-btn" onclick="openMagic('secret')">
-          Secret 💌
-        </button>
-
-      </div>
-    </section>
-
-    <!-- CATCH MY LOVE GAME -->
-    <section class="section container">
-
-      <div class="section-heading">
-        <span class="eyebrow">A tiny challenge</span>
-        <h2>Catch My Love 💗</h2>
-        <p>Can you catch this little heart?</p>
-      </div>
-
-      <div class="game-box" id="gameArea">
-        <div id="movingHeart" role="button" aria-label="Catch the heart">
-          💗
-        </div>
-      </div>
-
-      <h3 id="scoreText">Score: 0 ❤️</h3>
-
-    </section>
-
-    <!-- MEMORY MATCHING GAME -->
-    <section class="section container">
-
-      <div class="section-heading">
-        <span class="eyebrow">Find the matching moments</span>
-        <h2>Our Memory Game 🧠</h2>
-        <p>Turn over two cards and find all twelve matching photo pairs.</p>
-      </div>
-
-      <div class="memory-stats">
-        <div>Moves: <strong id="moves">0</strong></div>
-        <div>Matches: <strong id="matches">0</strong>/12</div>
-      </div>
-
-      <div class="memory-grid" id="memoryGrid"></div>
-
-      <div style="text-align:center;margin-top:25px">
-        <button class="soft-btn" onclick="restartMemoryGame()">
-          Play Again ↻
-        </button>
-      </div>
-
-    </section>
-
-    <!-- LOVE LETTER -->
-    <section class="section container" id="letter">
-
-      <div class="section-heading">
-        <span class="eyebrow">Written from my heart</span>
-        <h2>A Letter for You 💌</h2>
-        <p>There are things I want you to be able to read whenever you miss me.</p>
-      </div>
-
-      <div class="letter-envelope glass-card" onclick="openLetter()">
-
-        <p class="eyebrow">To my favourite person</p>
-
-        <div class="seal">♥</div>
-
-        <h3 style="font:600 1.6rem 'Playfair Display',serif;color:var(--gold-light)">
-          A little letter, just for you
-        </h3>
-
-        <p style="color:var(--muted);margin-top:10px">
-          Tap to open your letter
-        </p>
-
-      </div>
-
-      <article class="letter-paper" id="letterPaper">
-
-        <h3>My dearest Rinuh,</h3>
-
-        <p>Sometimes I wonder how one person can become such a beautiful part of another person's world. Then I think of you, and I understand.
+  <article class="letter-paper" id="letterPaper">
+    <h3>My dearest Rinuh,</h3>
+    <p>Sometimes I wonder how one person can become such a beautiful part of another person's world. Then I think of you, and I understand.
 
 Thank you for the smiles, the little moments, the memories and the happiness you bring into my life. I may not always find the perfect words, but I hope you never doubt how special you are to me.
 
@@ -2573,869 +1017,489 @@ You are my favourite chapter, and I hope our story keeps growing.
 
 With all my love,
 Nishu ❤️</p>
+  </article>
+</section>
 
+<!-- TIMELINE -->
+<section class="section container">
+  <div class="section-heading">
+    <span class="eyebrow">Our story so far</span>
+    <h2>Moments in Time 🌙</h2>
+    <p>One date started a story that keeps becoming more beautiful.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="timeline-dot"></span>
+      <article class="timeline-card glass-card">
+        <time>May 8, 2025</time>
+        <h3>The Beginning ❤️</h3>
+        <p>The day our special story began. A date that will always have a place in my heart.</p>
       </article>
-    </section>
+    </div>
 
-    <!-- MEMORY TIMELINE -->
-    <section class="section container">
+    <div class="timeline-item">
+      <span class="timeline-dot"></span>
+      <article class="timeline-card glass-card">
+        <time>Every little day</time>
+        <h3>Beautiful Memories ✨</h3>
+        <p>Every laugh, every conversation and every ordinary moment became something worth remembering.</p>
+      </article>
+    </div>
 
-      <div class="section-heading">
-        <span class="eyebrow">Our story so far</span>
-        <h2>Moments in Time 🌙</h2>
-        <p>One date started a story that keeps becoming more beautiful.</p>
-      </div>
-
-      <div class="timeline">
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-
-          <article class="timeline-card glass-card">
-            <time>May 8, 2025</time>
-            <h3>The Beginning ❤️</h3>
-            <p>The day our special story began. A date that will always have a place in my heart.</p>
-          </article>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-
-          <article class="timeline-card glass-card">
-            <time>Every little day</time>
-            <h3>Beautiful Memories ✨</h3>
-            <p>Every laugh, every conversation and every ordinary moment became something worth remembering.</p>
-          </article>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-dot"></span>
-
-          <article class="timeline-card glass-card">
-            <time>Today & always</time>
-            <h3>Still choosing you 🤍</h3>
-            <p>Our story is still being written. I cannot wait for all the memories waiting ahead.</p>
-          </article>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SURPRISE SCRATCH CARD -->
-    <section class="section container">
-
-      <div class="section-heading">
-        <span class="eyebrow">A secret is waiting</span>
-        <h2>Surprise for You 🎁</h2>
-        <p>Scratch the card gently to reveal your little surprise.</p>
-      </div>
-
-      <div class="scratch-wrap">
-
-        <div class="scratch-card">
-
-          <div id="scratchMessage">
-            You are my favourite person in every universe. I love you, Rinuh! ❤️
-          </div>
-
-          <canvas id="scratchCanvas"></canvas>
-
-        </div>
-
-        <button class="soft-btn" onclick="resetScratchCard()">
-          Reset Surprise ↻
-        </button>
-
-      </div>
-    </section>
-
-    <!-- PHOTO GALLERY -->
-    <section class="section container" id="gallery">
-
-      <div class="section-heading">
-        <span class="eyebrow">Keep these close</span>
-        <h2>Our Photo Gallery 📸</h2>
-        <p>Tap any picture to see it a little bigger.</p>
-      </div>
-
-      <div class="gallery-grid" id="galleryGrid">
-
-        <div class="gallery-item"><img src="images/img1.jpeg" alt="Memory 1"></div>
-        <div class="gallery-item"><img src="images/img11.jpeg" alt="Memory 2"></div>
-        <div class="gallery-item"><img src="images/img12.jpeg" alt="Memory 3"></div>
-        <div class="gallery-item"><img src="images/img13.jpeg" alt="Memory 4"></div>
-        <div class="gallery-item"><img src="images/img14.jpeg" alt="Memory 5"></div>
-        <div class="gallery-item"><img src="images/img10.jpeg" alt="Memory 6"></div>
-        <div class="gallery-item"><img src="images/img9.jpeg" alt="Memory 7"></div>
-        <div class="gallery-item"><img src="images/img7.jpeg" alt="Memory 8"></div>
-        <div class="gallery-item"><img src="images/img6.jpeg" alt="Memory 9"></div>
-        <div class="gallery-item"><img src="images/img4.jpeg" alt="Memory 10"></div>
-        <div class="gallery-item"><img src="images/img3.jpeg" alt="Memory 11"></div>
-        <div class="gallery-item"><img src="images/img2.jpeg" alt="Memory 12"></div>
-
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-      <strong>Nishu ♡ Rinuh</strong>
-      <p>Made with love, for our little forever.</p>
-      <div class="gold-line"></div>
-      <p>May our story always have beautiful chapters.</p>
-    </footer>
-
-  </main>
-
-  <!-- FLOATING MESSAGE -->
-  <div id="popup-love"></div>
-
-  <!-- MAGIC MESSAGE MODAL -->
-  <div class="magic-modal" id="magicModal" onclick="if(event.target===this)closeMagic()">
-
-    <div class="magic-content">
-
-      <h2>A little reminder ❤️</h2>
-
-      <p id="magicText"></p>
-
-      <button class="primary-btn" onclick="closeMagic()">
-        Close
-      </button>
-
+    <div class="timeline-item">
+      <span class="timeline-dot"></span>
+      <article class="timeline-card glass-card">
+        <time>Today & always</time>
+        <h3>Still choosing you 🤍</h3>
+        <p>Our story is still being written. I cannot wait for all the memories waiting ahead.</p>
+      </article>
     </div>
   </div>
+</section>
 
-  <!-- MEMORY GAME WIN MODAL -->
-  <div class="magic-modal" id="memoryWinModal">
+<!-- SURPRISE -->
+<section class="section container">
+  <div class="section-heading">
+    <span class="eyebrow">A secret is waiting</span>
+    <h2>Surprise for You 🎁</h2>
+    <p>Scratch the card gently to reveal your little surprise.</p>
+  </div>
 
-    <div class="magic-content">
-
-      <h2>You Won, My Love! ❤️</h2>
-
-      <p>
-        You found all 12 pairs and unlocked our beautiful memories.
-        Forever with you is my favourite place.
-      </p>
-
-      <button class="primary-btn" onclick="closeMemoryWin()">
-        Close ✨
-      </button>
-
+  <div class="scratch-wrap">
+    <div class="scratch-card">
+      <div id="scratchMessage">
+        You are my favourite person in every universe. I love you, Rinuh! ❤️
+      </div>
+      <canvas id="scratchCanvas"></canvas>
     </div>
+    <button class="soft-btn" onclick="resetScratchCard()">Reset Surprise ↻</button>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section container" id="gallery">
+  <div class="section-heading">
+    <span class="eyebrow">Keep these close</span>
+    <h2>Our Photo Gallery 📸</h2>
+    <p>Tap any picture to see it a little bigger.</p>
   </div>
 
-  <!-- PHOTO LIGHTBOX -->
-  <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
-
-    <button aria-label="Close image" onclick="closeLightbox()">
-      ×
-    </button>
-
-    <img id="lightboxImage" src="" alt="Expanded memory">
-
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item"><img src="images/img1.jpeg" alt="Memory 1"></div>
+    <div class="gallery-item"><img src="images/img11.jpeg" alt="Memory 2"></div>
+    <div class="gallery-item"><img src="images/img12.jpeg" alt="Memory 3"></div>
+    <div class="gallery-item"><img src="images/img13.jpeg" alt="Memory 4"></div>
+    <div class="gallery-item"><img src="images/img14.jpeg" alt="Memory 5"></div>
+    <div class="gallery-item"><img src="images/img10.jpeg" alt="Memory 6"></div>
+    <div class="gallery-item"><img src="images/img9.jpeg" alt="Memory 7"></div>
+    <div class="gallery-item"><img src="images/img7.jpeg" alt="Memory 8"></div>
+    <div class="gallery-item"><img src="images/img6.jpeg" alt="Memory 9"></div>
+    <div class="gallery-item"><img src="images/img4.jpeg" alt="Memory 10"></div>
+    <div class="gallery-item"><img src="images/img3.jpeg" alt="Memory 11"></div>
+    <div class="gallery-item"><img src="images/img2.jpeg" alt="Memory 12"></div>
   </div>
+</section>
 
-  <!-- JAVASCRIPT -->
-  <script>
+<footer>
+  <strong>Nishu ♡ Rinuh</strong>
+  <p>Made with love, for our little forever.</p>
+  <div class="gold-line"></div>
+  <p>May our story always have beautiful chapters.</p>
+</footer>
 
-    // ALL 12 PHOTOS
-    // This same list is used by the memory game.
-    const memoryImages = [
-      "images/img1.jpeg",
-      "images/img11.jpeg",
-      "images/img12.jpeg",
-      "images/img13.jpeg",
-      "images/img14.jpeg",
-      "images/img10.jpeg",
-      "images/img9.jpeg",
-      "images/img7.jpeg",
-      "images/img6.jpeg",
-      "images/img4.jpeg",
-      "images/img3.jpeg",
-      "images/img2.jpeg"
-    ];
+</main>
 
+<div id="popup-love"></div>
 
-    // START EXPERIENCE
-    function startExperience() {
+<!-- MAGIC MODAL -->
+<div class="magic-modal" id="magicModal" onclick="if(event.target===this)closeMagic()">
+  <div class="magic-content">
+    <h2>A little reminder ❤️</h2>
+    <p id="magicText"></p>
+    <button class="primary-btn" onclick="closeMagic()">Close</button>
+  </div>
+</div>
 
-      document.getElementById("rifu-overlay")
-        .classList.add("hide");
+<!-- MEMORY WIN MODAL -->
+<div class="magic-modal" id="memoryWinModal">
+  <div class="magic-content">
+    <h2>You Won, My Love! ❤️</h2>
+    <p>You found all 12 pairs and unlocked our beautiful memories. Forever with you is my favourite place.</p>
+    <button class="primary-btn" onclick="closeMemoryWin()">Close ✨</button>
+  </div>
+</div>
 
-      document.getElementById("main-content")
-        .classList.add("visible");
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button aria-label="Close image" onclick="closeLightbox()">×</button>
+  <img id="lightboxImage" src="" alt="Expanded memory">
+</div>
 
-      const music = document.getElementById("bg-music");
+<script>
+// ALL 12 PHOTOS
+const memoryImages = [
+  "images/img1.jpeg",
+  "images/img11.jpeg",
+  "images/img12.jpeg",
+  "images/img13.jpeg",
+  "images/img14.jpeg",
+  "images/img10.jpeg",
+  "images/img9.jpeg",
+  "images/img7.jpeg",
+  "images/img6.jpeg",
+  "images/img4.jpeg",
+  "images/img3.jpeg",
+  "images/img2.jpeg"
+];
 
-      music.volume = 0.45;
+// START EXPERIENCE
+function startExperience() {
+  document.getElementById("rifu-overlay").classList.add("hide");
+  document.getElementById("main-content").classList.add("visible");
 
-      music.play().catch(() => {
-        // Browser may block autoplay.
-        // The website still works without music.
-      });
+  const music = document.getElementById("bg-music");
+  music.volume = 0.45;
+  music.play().catch(() => {});
 
-      if (window.confetti) {
-        confetti({
-          particleCount: 180,
-          spread: 110,
-          origin: { y: .65 }
-        });
-      }
-    }
+  if (window.confetti) {
+    confetti({ particleCount: 180, spread: 110, origin: { y: .65 } });
+  }
+}
 
+// RELATIONSHIP TIMER
+const relationshipStart = new Date(2025, 4, 8, 0, 0, 0);
 
-    // RELATIONSHIP TIMER
-    // May 8, 2025 at midnight (local browser time).
-    const relationshipStart = new Date(2025, 4, 8, 0, 0, 0);
+function updateCounter() {
+  const diff = Math.max(0, Date.now() - relationshipStart.getTime());
 
-    function updateCounter() {
+  document.getElementById("d").textContent = Math.floor(diff / 86400000);
+  document.getElementById("h").textContent = Math.floor((diff % 86400000) / 3600000);
+  document.getElementById("m").textContent = Math.floor((diff % 3600000) / 60000);
+  document.getElementById("s").textContent = Math.floor((diff % 60000) / 1000);
+}
 
-      const diff = Math.max(
-        0,
-        Date.now() - relationshipStart.getTime()
-      );
+updateCounter();
+setInterval(updateCounter, 1000);
 
-      document.getElementById("d").textContent =
-        Math.floor(diff / 86400000);
+// FLOATING LOVE MESSAGES
+const messages = [
+  "❤️ You are my favourite person.",
+  "✨ Every heartbeat reminds me of you.",
+  "🤍 You make ordinary days feel special.",
+  "💗 I am always cheering for you.",
+  "🌙 You are my safe place."
+];
 
-      document.getElementById("h").textContent =
-        Math.floor((diff % 86400000) / 3600000);
+setInterval(() => {
+  const popup = document.getElementById("popup-love");
+  popup.textContent = messages[Math.floor(Math.random() * messages.length)];
+  popup.style.opacity = "1";
 
-      document.getElementById("m").textContent =
-        Math.floor((diff % 3600000) / 60000);
+  setTimeout(() => {
+    popup.style.opacity = "0";
+  }, 3500);
+}, 8500);
 
-      document.getElementById("s").textContent =
-        Math.floor((diff % 60000) / 1000);
-    }
+// STARS
+for (let i = 0; i < 95; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  document.querySelector(".stars").appendChild(star);
+}
 
-    updateCounter();
+// FLOATING HEARTS
+setInterval(() => {
+  const heart = document.createElement("span");
+  heart.className = "heart";
+  heart.textContent = ["♥", "♡", "✧"][Math.floor(Math.random() * 3)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 4) + "s";
 
-    setInterval(updateCounter, 1000);
+  document.querySelector(".hearts").appendChild(heart);
+  setTimeout(() => heart.remove(), 9500);
+}, 650);
 
+// MAGIC BUTTON MESSAGES
+const magicMessages = {
+  hug: "Sending you the warmest hug. If I could, I would hold you close and make the whole world quiet for a moment. 🤍",
+  kiss: "A million little kisses for the prettiest girl in my universe. 💋",
+  love: "You make my life brighter in ways words cannot explain. I love you, Rinuh. ❤️",
+  secret: "Psst... my favourite notification will always be your name on my screen. I love youuhh forever! 💌"
+};
 
-    // FLOATING LOVE MESSAGES
-    const messages = [
-      "❤️ You are my favourite person.",
-      "✨ Every heartbeat reminds me of you.",
-      "🤍 You make ordinary days feel special.",
-      "💗 I am always cheering for you.",
-      "🌙 You are my safe place."
-    ];
+function openMagic(type) {
+  document.getElementById("magicText").textContent =
+    magicMessages[type] || magicMessages.love;
 
-    setInterval(() => {
+  document.getElementById("magicModal").classList.add("active");
 
-      const popup = document.getElementById("popup-love");
+  if (window.confetti) confetti({ particleCount: 90, spread: 75 });
+}
 
-      popup.textContent =
-        messages[Math.floor(Math.random() * messages.length)];
+function closeMagic() {
+  document.getElementById("magicModal").classList.remove("active");
+}
 
-      popup.style.opacity = "1";
+// CATCH MY LOVE GAME
+let score = 0;
+const movingHeart = document.getElementById("movingHeart");
 
+function moveHeart() {
+  const area = document.getElementById("gameArea");
+  const maxX = Math.max(0, area.clientWidth - movingHeart.offsetWidth);
+  const maxY = Math.max(0, area.clientHeight - movingHeart.offsetHeight);
+
+  movingHeart.style.left = Math.random() * maxX + "px";
+  movingHeart.style.top = Math.random() * maxY + "px";
+}
+
+movingHeart.addEventListener("click", () => {
+  score++;
+  document.getElementById("scoreText").textContent = "Score: " + score + " ❤️";
+  moveHeart();
+
+  if (window.confetti) confetti({ particleCount: 30, spread: 45 });
+});
+
+moveHeart();
+window.addEventListener("resize", moveHeart);
+
+// MEMORY MATCHING GAME
+const memoryGrid = document.getElementById("memoryGrid");
+
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let moves = 0;
+let matches = 0;
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function restartMemoryGame() {
+  memoryGrid.innerHTML = "";
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+  moves = 0;
+  matches = 0;
+
+  document.getElementById("moves").textContent = "0";
+  document.getElementById("matches").textContent = "0";
+  document.getElementById("memoryWinModal").classList.remove("active");
+
+  const deck = shuffle([...memoryImages, ...memoryImages]);
+
+  deck.forEach((imagePath) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "memory-card";
+    card.dataset.image = imagePath;
+    card.setAttribute("aria-label", "Flip memory card");
+
+    card.innerHTML = `
+      <span class="memory-front">♥</span>
+      <span class="memory-back">
+        <img src="${imagePath}" alt="Memory photo">
+      </span>
+    `;
+
+    card.addEventListener("click", flipCard);
+    memoryGrid.appendChild(card);
+  });
+}
+
+function flipCard() {
+  if (lockBoard) return;
+  if (this === firstCard) return;
+  if (this.classList.contains("matched")) return;
+
+  this.classList.add("flip");
+
+  if (!firstCard) {
+    firstCard = this;
+    return;
+  }
+
+  secondCard = this;
+  moves++;
+  document.getElementById("moves").textContent = moves;
+  checkMatch();
+}
+
+function checkMatch() {
+  if (firstCard.dataset.image === secondCard.dataset.image) {
+    firstCard.classList.add("matched");
+    secondCard.classList.add("matched");
+
+    matches++;
+    document.getElementById("matches").textContent = matches;
+
+    if (window.confetti) confetti({ particleCount: 45, spread: 65 });
+
+    resetBoard();
+
+    if (matches === 12) {
       setTimeout(() => {
-        popup.style.opacity = "0";
-      }, 3500);
-
-    }, 8500);
-
-
-    // STARS
-    for (let i = 0; i < 95; i++) {
-
-      const star = document.createElement("span");
-
-      star.className = "star";
-
-      star.style.left = Math.random() * 100 + "vw";
-
-      star.style.top = Math.random() * 100 + "vh";
-
-      star.style.animationDelay = Math.random() * 4 + "s";
-
-      document.querySelector(".stars").appendChild(star);
+        document.getElementById("memoryWinModal").classList.add("active");
+        if (window.confetti) confetti({ particleCount: 260, spread: 150 });
+      }, 550);
     }
-
-
-    // FLOATING HEARTS
-    setInterval(() => {
-
-      const heart = document.createElement("span");
-
-      heart.className = "heart";
-
-      heart.textContent =
-        ["♥", "♡", "✧"][Math.floor(Math.random() * 3)];
-
-      heart.style.left = Math.random() * 100 + "vw";
-
-      heart.style.fontSize =
-        (14 + Math.random() * 18) + "px";
-
-      heart.style.animationDuration =
-        (5 + Math.random() * 4) + "s";
-
-      document.querySelector(".hearts").appendChild(heart);
-
-      setTimeout(() => heart.remove(), 9500);
-
-    }, 650);
-
-
-    // MAGIC BUTTON MESSAGES
-    const magicMessages = {
-
-      hug:
-        "Sending you the warmest hug. If I could, I would hold you close and make the whole world quiet for a moment. 🤍",
-
-      kiss:
-        "A million little kisses for the prettiest girl in my universe. 💋",
-
-      love:
-        "You make my life brighter in ways words cannot explain. I love you, Rinuh. ❤️",
-
-      secret:
-        "Psst... my favourite notification will always be your name on my screen. I love youuhh forever! 💌"
-
-    };
-
-
-    function openMagic(type) {
-
-      document.getElementById("magicText").textContent =
-        magicMessages[type] || magicMessages.love;
-
-      document.getElementById("magicModal")
-        .classList.add("active");
-
-      if (window.confetti) {
-        confetti({
-          particleCount: 90,
-          spread: 75
-        });
-      }
-    }
-
-
-    function closeMagic() {
-
-      document.getElementById("magicModal")
-        .classList.remove("active");
-
-    }
-
-
-    // CATCH MY LOVE GAME
-    let score = 0;
-
-    const movingHeart =
-      document.getElementById("movingHeart");
-
-
-    function moveHeart() {
-
-      const area = document.getElementById("gameArea");
-
-      const maxX = Math.max(
-        0,
-        area.clientWidth - movingHeart.offsetWidth
-      );
-
-      const maxY = Math.max(
-        0,
-        area.clientHeight - movingHeart.offsetHeight
-      );
-
-      movingHeart.style.left =
-        Math.random() * maxX + "px";
-
-      movingHeart.style.top =
-        Math.random() * maxY + "px";
-    }
-
-
-    movingHeart.addEventListener("click", () => {
-
-      score++;
-
-      document.getElementById("scoreText").textContent =
-        "Score: " + score + " ❤️";
-
-      moveHeart();
-
-      if (window.confetti) {
-        confetti({
-          particleCount: 30,
-          spread: 45
-        });
-      }
-
-    });
-
-    moveHeart();
-
-    window.addEventListener("resize", moveHeart);
-
-
-    // MEMORY MATCHING GAME
-    // 12 unique photos = 24 cards.
-    const memoryGrid =
-      document.getElementById("memoryGrid");
-
-    let firstCard = null;
-
-    let secondCard = null;
-
-    let lockBoard = false;
-
-    let moves = 0;
-
-    let matches = 0;
-
-
-    // RANDOM SHUFFLE
-    function shuffle(array) {
-
-      for (let i = array.length - 1; i > 0; i--) {
-
-        const j = Math.floor(Math.random() * (i + 1));
-
-        [array[i], array[j]] =
-          [array[j], array[i]];
-
-      }
-
-      return array;
-    }
-
-
-    // RESTART MEMORY GAME
-    function restartMemoryGame() {
-
-      memoryGrid.innerHTML = "";
-
-      firstCard = null;
-
-      secondCard = null;
-
-      lockBoard = false;
-
-      moves = 0;
-
-      matches = 0;
-
-      document.getElementById("moves").textContent = "0";
-
-      document.getElementById("matches").textContent = "0";
-
-      document.getElementById("memoryWinModal")
-        .classList.remove("active");
-
-
-      // Duplicate every image to create matching pairs.
-      const deck = shuffle([
-        ...memoryImages,
-        ...memoryImages
-      ]);
-
-
-      // Create all 24 cards.
-      deck.forEach((imagePath) => {
-
-        const card = document.createElement("button");
-
-        card.type = "button";
-
-        card.className = "memory-card";
-
-        card.dataset.image = imagePath;
-
-        card.setAttribute("aria-label", "Flip memory card");
-
-        card.innerHTML = `
-          <span class="memory-front">♥</span>
-
-          <span class="memory-back">
-            <img src="${imagePath}" alt="Memory photo">
-          </span>
-        `;
-
-        card.addEventListener("click", flipCard);
-
-        memoryGrid.appendChild(card);
-
-      });
-
-    }
-
-
-    // FLIP CARD
-    function flipCard() {
-
-      if (lockBoard) return;
-
-      if (this === firstCard) return;
-
-      if (this.classList.contains("matched")) return;
-
-      this.classList.add("flip");
-
-
-      if (!firstCard) {
-
-        firstCard = this;
-
-        return;
-      }
-
-
-      secondCard = this;
-
-      moves++;
-
-      document.getElementById("moves").textContent = moves;
-
-      checkMatch();
-
-    }
-
-
-    // CHECK MATCH
-    function checkMatch() {
-
-      if (
-        firstCard.dataset.image ===
-        secondCard.dataset.image
-      ) {
-
-        firstCard.classList.add("matched");
-
-        secondCard.classList.add("matched");
-
-        matches++;
-
-        document.getElementById("matches").textContent =
-          matches;
-
-        if (window.confetti) {
-          confetti({
-            particleCount: 45,
-            spread: 65
-          });
-        }
-
-        resetBoard();
-
-
-        // WIN WHEN ALL 12 PAIRS ARE FOUND.
-        if (matches === 12) {
-
-          setTimeout(() => {
-
-            document.getElementById("memoryWinModal")
-              .classList.add("active");
-
-            if (window.confetti) {
-              confetti({
-                particleCount: 260,
-                spread: 150
-              });
-            }
-
-          }, 550);
-
-        }
-
-      } else {
-
-        lockBoard = true;
-
-        setTimeout(() => {
-
-          firstCard.classList.remove("flip");
-
-          secondCard.classList.remove("flip");
-
-          resetBoard();
-
-        }, 950);
-
-      }
-
-    }
-
-
-    // RESET SELECTED CARDS
-    function resetBoard() {
-
-      firstCard = null;
-
-      secondCard = null;
-
-      lockBoard = false;
-
-    }
-
-
-    // CLOSE WIN MODAL
-    function closeMemoryWin() {
-
-      document.getElementById("memoryWinModal")
-        .classList.remove("active");
-
-    }
-
-
-    // LOVE LETTER
-    function openLetter() {
-
-      const paper =
-        document.getElementById("letterPaper");
-
-      paper.classList.toggle("open");
-
-      if (paper.classList.contains("open")) {
-
-        paper.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-
-      }
-
-    }
-
-
-    // SCRATCH CARD
-    const scratchCanvas =
-      document.getElementById("scratchCanvas");
-
-    const scratchCtx =
-      scratchCanvas.getContext("2d");
-
-
-    function setupScratchCard() {
-
-      const rect =
-        scratchCanvas.getBoundingClientRect();
-
-      const dpr =
-        window.devicePixelRatio || 1;
-
-      scratchCanvas.width =
-        Math.max(1, Math.floor(rect.width * dpr));
-
-      scratchCanvas.height =
-        Math.max(1, Math.floor(rect.height * dpr));
-
-      scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      scratchCtx.globalCompositeOperation =
-        "source-over";
-
-
-      const gradient =
-        scratchCtx.createLinearGradient(
-          0, 0, rect.width, rect.height
-        );
-
-      gradient.addColorStop(0, "#d9b77d");
-
-      gradient.addColorStop(.5, "#f0dcb8");
-
-      gradient.addColorStop(1, "#b97882");
-
-      scratchCtx.fillStyle = gradient;
-
-      scratchCtx.fillRect(
-        0, 0, rect.width, rect.height
-      );
-
-
-      scratchCtx.fillStyle = "rgba(54,31,38,.72)";
-
-      scratchCtx.font = "600 17px DM Sans";
-
-      scratchCtx.textAlign = "center";
-
-      scratchCtx.fillText(
-        "SCRATCH TO REVEAL ✨",
-        rect.width / 2,
-        rect.height / 2 + 6
-      );
-
-      scratchCanvas.classList.remove("cleared");
-
-    }
-
-
-    let scratching = false;
-
-
-    function scratchAt(event) {
-
-      if (!scratching) return;
-
-      const rect =
-        scratchCanvas.getBoundingClientRect();
-
-      const x = event.clientX - rect.left;
-
-      const y = event.clientY - rect.top;
-
-
-      scratchCtx.globalCompositeOperation =
-        "destination-out";
-
-      scratchCtx.beginPath();
-
-      scratchCtx.arc(x, y, 19, 0, Math.PI * 2);
-
-      scratchCtx.fill();
-
-
-      // Check how much of the scratch coating is removed.
-      const pixels = scratchCtx.getImageData(
-        0,
-        0,
-        scratchCanvas.width,
-        scratchCanvas.height
-      ).data;
-
-      let cleared = 0;
-
-      for (let i = 3; i < pixels.length; i += 4 * 24) {
-
-        if (pixels[i] < 20) {
-          cleared++;
-        }
-
-      }
-
-      if (
-        cleared / (pixels.length / (4 * 24)) > .42
-      ) {
-
-        scratchCanvas.classList.add("cleared");
-
-      }
-
-    }
-
-
-    scratchCanvas.addEventListener("pointerdown", (event) => {
-
-      scratching = true;
-
-      scratchCanvas.setPointerCapture(event.pointerId);
-
-      scratchAt(event);
-
-    });
-
-
-    scratchCanvas.addEventListener(
-      "pointermove",
-      scratchAt
-    );
-
-    scratchCanvas.addEventListener(
-      "pointerup",
-      () => scratching = false
-    );
-
-    scratchCanvas.addEventListener(
-      "pointercancel",
-      () => scratching = false
-    );
-
-
-    function resetScratchCard() {
-
-      setupScratchCard();
-
-    }
-
-
-    requestAnimationFrame(setupScratchCard);
-
-    window.addEventListener(
-      "resize",
-      setupScratchCard
-    );
-
-
-    // PHOTO LIGHTBOX
-    function openLightbox(src) {
-
-      document.getElementById("lightboxImage").src = src;
-
-      document.getElementById("lightbox")
-        .classList.add("active");
-
-    }
-
-
-    function closeLightbox() {
-
-      document.getElementById("lightbox")
-        .classList.remove("active");
-
-      document.getElementById("lightboxImage").src = "";
-
-    }
-
-
-    // Open images from either photo slider or gallery.
-    document.addEventListener("click", (event) => {
-
-      const image = event.target.closest(
-        ".photo-card img, .gallery-item img"
-      );
-
-      if (image) {
-
-        openLightbox(image.src);
-
-      }
-
-    });
-
-
-    // ESCAPE KEY CLOSES MODALS.
-    document.addEventListener("keydown", (event) => {
-
-      if (event.key === "Escape") {
-
-        closeLightbox();
-
-        closeMagic();
-
-        closeMemoryWin();
-
-      }
-
-    });
-
-
-    // INFINITE PHOTO SLIDER
-    const photoSlider =
-      document.getElementById("photoSlider");
-
-    [...photoSlider.children].forEach((photo) => {
-
-      const duplicate = photo.cloneNode(true);
-
-      duplicate.setAttribute("aria-hidden", "true");
-
-      photoSlider.appendChild(duplicate);
-
-    });
-
-
-    // START THE MEMORY GAME.
-    restartMemoryGame();
-
-  </script>
+  } else {
+    lockBoard = true;
+
+    setTimeout(() => {
+      firstCard.classList.remove("flip");
+      secondCard.classList.remove("flip");
+      resetBoard();
+    }, 950);
+  }
+}
+
+function resetBoard() {
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+}
+
+function closeMemoryWin() {
+  document.getElementById("memoryWinModal").classList.remove("active");
+}
+
+// LOVE LETTER
+function openLetter() {
+  const paper = document.getElementById("letterPaper");
+  paper.classList.toggle("open");
+
+  if (paper.classList.contains("open")) {
+    paper.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+// SCRATCH CARD
+const scratchCanvas = document.getElementById("scratchCanvas");
+const scratchCtx = scratchCanvas.getContext("2d");
+
+function setupScratchCard() {
+  const rect = scratchCanvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+
+  scratchCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+  scratchCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+
+  scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  scratchCtx.globalCompositeOperation = "source-over";
+
+  const gradient = scratchCtx.createLinearGradient(0, 0, rect.width, rect.height);
+  gradient.addColorStop(0, "#d9b77d");
+  gradient.addColorStop(.5, "#f0dcb8");
+  gradient.addColorStop(1, "#b97882");
+
+  scratchCtx.fillStyle = gradient;
+  scratchCtx.fillRect(0, 0, rect.width, rect.height);
+
+  scratchCtx.fillStyle = "rgba(54,31,38,.72)";
+  scratchCtx.font = "600 17px DM Sans";
+  scratchCtx.textAlign = "center";
+  scratchCtx.fillText("SCRATCH TO REVEAL ✨", rect.width / 2, rect.height / 2 + 6);
+
+  scratchCanvas.classList.remove("cleared");
+}
+
+let scratching = false;
+
+function scratchAt(event) {
+  if (!scratching) return;
+
+  const rect = scratchCanvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  scratchCtx.globalCompositeOperation = "destination-out";
+  scratchCtx.beginPath();
+  scratchCtx.arc(x, y, 19, 0, Math.PI * 2);
+  scratchCtx.fill();
+
+  const pixels = scratchCtx.getImageData(
+    0, 0, scratchCanvas.width, scratchCanvas.height
+  ).data;
+
+  let cleared = 0;
+
+  for (let i = 3; i < pixels.length; i += 4 * 24) {
+    if (pixels[i] < 20) cleared++;
+  }
+
+  if (cleared / (pixels.length / (4 * 24)) > .42) {
+    scratchCanvas.classList.add("cleared");
+  }
+}
+
+scratchCanvas.addEventListener("pointerdown", (event) => {
+  scratching = true;
+  scratchCanvas.setPointerCapture(event.pointerId);
+  scratchAt(event);
+});
+
+scratchCanvas.addEventListener("pointermove", scratchAt);
+scratchCanvas.addEventListener("pointerup", () => scratching = false);
+scratchCanvas.addEventListener("pointercancel", () => scratching = false);
+
+function resetScratchCard() {
+  setupScratchCard();
+}
+
+requestAnimationFrame(setupScratchCard);
+window.addEventListener("resize", setupScratchCard);
+
+// PHOTO LIGHTBOX
+function openLightbox(src) {
+  document.getElementById("lightboxImage").src = src;
+  document.getElementById("lightbox").classList.add("active");
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("active");
+  document.getElementById("lightboxImage").src = "";
+}
+
+document.addEventListener("click", (event) => {
+  const image = event.target.closest(".photo-card img, .gallery-item img");
+
+  if (image) openLightbox(image.src);
+});
+
+// ESCAPE KEY
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeLightbox();
+    closeMagic();
+    closeMemoryWin();
+  }
+});
+
+// INFINITE PHOTO SLIDER
+const photoSlider = document.getElementById("photoSlider");
+
+[...photoSlider.children].forEach((photo) => {
+  const duplicate = photo.cloneNode(true);
+  duplicate.setAttribute("aria-hidden", "true");
+  photoSlider.appendChild(duplicate);
+});
+
+// START MEMORY GAME
+restartMemoryGame();
+</script>
 
 </body>
 </html>
->>>>>>> 1622123 (Initial commit - Nishu and Rinuh website)
